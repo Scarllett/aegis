@@ -83,6 +83,29 @@ Hata üç senaryonun hepsindeydi. Paket düzeyindeki ölçümler neredeyse etkil
 - Fingerprinting, MITM, Ransomware ve XSS'in bağımsız atağı yok: atakların çoğu eğitim dosyasında bulunan satırlardan oluşuyor.
 - Görülmüş senaryoda (temiz değil) sonuç: 3,6 yanlış olay/saat, 37/39 atak.
 
+### Son test: önceki senaryolarla hiç ortak satırı olmayan senaryo (2026-12-04)
+
+Kapalı test senaryosu tamamen bağımsız sayılmadığı için olay motoru bir kez daha, temiz bir senaryoda ölçüldü.
+
+- **Senaryo:** `scenario_final.csv`, tohum 20261204, `scenario.py --exclude-from` ile üretildi. Önceki üç senaryoyla **0** ortak kaynak satırı var (doğrulandı).
+  - Önceki senaryolar MITM ve Fingerprinting bloklarının çoğunu kullandığı için bu türlerden daha az atak yerleşti (2 ve 1). Bu türlerin atakları zaten eğitim dosyasında bulunduğu için tespit sayımına girmiyorlar.
+- **Ön kayıt:** Ölçümden **önce** kural, başarı ölçütü (saatte en fazla 6 yanlış olay), model sürümü ve senaryonun SHA-256 özeti `ml/models/edge/incident_final_preregistration.json` dosyasına yazıldı ve commit edildi (`01a9412`). `incident_eval.py --final` bu kaydı doğrulamadan çalışmıyor, sonuç dosyası varsa ikinci kez çalışmıyor.
+- **Tek ölçüm:** Kural, model ve senaryo ölçümden sonra değiştirilmedi.
+
+| Ölçüm | Kapalı test (`scenario_holdout.csv`) | **Son test (`scenario_final.csv`)** |
+|---|---|---|
+| Yanlış olay / saat | 3,75 (2 olay) | **3,71** (2 olay) |
+| Tespit edilen atak | 37/39 | **38/40** |
+| Olayların aile doğruluğu | %94 | **%92** |
+| Olay başına atak | 1,0 | 1,02 |
+| Medyan gecikme (paket) | 33 | 35,5 |
+
+**Ön kayıtlı ölçüt sağlandı.** Tür bazında: Backdoor, DDoS_ICMP, DDoS_TCP, DDoS_UDP, Password, Port_Scanning, SQL_injection, Uploading ve Vulnerability_scanner 4/4; **DDoS_HTTP 2/4**. Fingerprinting, MITM, Ransomware ve XSS'in bu senaryoda bağımsız atağı yok.
+
+**Bu testin de sınırı:** Senaryo, eğitimle aynı test ortamından (aynı saldırgan makine, aynı sunucular) geliyor; satırlar farklı ama ağ aynı. Sayılar küçük (40 atak, 2 yanlış olay). Başka bir ağda doğrulama yapılmadı.
+
+Sonuç dosyası: `ml/models/edge/incident_final_check.json`.
+
 **Isınma neden seçilmedi?** Düzeltilmiş senaryolarda ilk atak 23. saniyede geliyor. Isınma bu atağı kaçırıyor; çift gruplama ve 20 paket şartı da soğuk başlangıç yanlış alarmlarını zaten büyük ölçüde engelliyor. Kural seçimi bu yüzden ısınmasız kuralı seçti.
 
 **Ek kontrol: trafiğin ortasında soğuk başlangıç.** Kapalı test senaryosu üç farklı noktadan, model durumu da sıfırdan başlatılarak oynatıldı:

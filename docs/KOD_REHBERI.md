@@ -622,6 +622,7 @@ Hayır. Rapor metni HTML olarak yorumlanmaz; React metni kaçışlayarak göster
 | Tüm deneyler (E1–E7) | – | `ml/models/edge/experiments.json` | aynı |
 | Ayrık veride doğrulama: yanlış alarm / tespit / aile | %3,2 / %96,2 / %93,9 | `ml/models/edge/external_validation.json` | `python ml/edge/external_validation.py` |
 | Senaryo paket düzeyi: yanlış alarm / tespit / aile | %10,0 / %90,3 / %77,1 | `ml/models/edge/scenario_evaluation.json` | `python ml/edge/simulator.py --dry-run` |
+| Olay motoru, ön kayıtlı son test | 3,71 yanlış olay/sa · 38/40 · %92 | `ml/models/edge/incident_final_check.json` | `python ml/edge/incident_eval.py --final` (tek seferlik) |
 | Olay kuralı ve kapalı test | 3,75 yanlış olay/sa · 37/39 · %94 | `ml/models/edge/incident_rule.json`, `incident_evaluation.json` | `python ml/edge/incident_eval.py` |
 | Llama rapor biçimi | 5/5 (test), 16/16 (kayıtlı oturum) | `backend/tests/test_llm.py --llm`, `frontend/src/services/mock/session.json` | test komutu, kaydedici |
 
@@ -661,7 +662,7 @@ Bu projede sonuçları güzelleştirmemek için bir kural izledik: **seçimi son
 
 <details><summary><b>1.</b> "Kapalı test" ne demek, neden gerekti?</summary>
 
-Tasarımı değiştirirken değerlendirme senaryosunun sonuçlarını gördük; o senaryo artık bağımsız değildi. Son tasarımı, kural seçiminde kullanılmayan yeni bir senaryoda (tohum 99) ölçtük; raporlanan olay sonuçları bu senaryodan. Ama "hiç görülmemiş, bir kez ölçülmüş" denemez. Senaryo ilk kez ölçüldüğünde (33/39 atak) SQL sonuçları incelendi ve senaryo üreticisinde hata bulundu. Üretici düzeltilip senaryo aynı tohumla yeniden üretildi ve yeniden ölçüldü (37/39). Tahmin modülündeki IP/port temizliğinden sonra ölçüm bir kez daha çalıştırıldı; sonuç aynı çıktı. Senaryo ayrıca görülmüş senaryoyla 3.127 (%8) kaynak satırı paylaşıyor. Doğru ifade: "ayrı bir test senaryosunda".
+Tasarımı değiştirirken değerlendirme senaryosunun sonuçlarını gördük; o senaryo artık bağımsız değildi. Son tasarımı, kural seçiminde kullanılmayan yeni bir senaryoda (tohum 99) ölçtük; raporlanan olay sonuçları bu senaryodan. Ama "hiç görülmemiş, bir kez ölçülmüş" denemez. Senaryo ilk kez ölçüldüğünde (33/39 atak) SQL sonuçları incelendi ve senaryo üreticisinde hata bulundu. Üretici düzeltilip senaryo aynı tohumla yeniden üretildi ve yeniden ölçüldü (37/39). Tahmin modülündeki IP/port temizliğinden sonra ölçüm bir kez daha çalıştırıldı; sonuç aynı çıktı. Senaryo ayrıca görülmüş senaryoyla 3.127 (%8) kaynak satırı paylaşıyor. Doğru ifade: "ayrı bir test senaryosunda". Bu yüzden 4 Aralık'ta ek bir **son test** yapıldı: önceki üç senaryoyla hiç ortak satırı olmayan yeni bir senaryo üretildi, kural ve ölçüt ölçümden önce kaydedilip commit edildi ve ölçüm bir kez yapıldı. Sonuç: saatte 3,71 yanlış olay, 40 atağın 38'i, aile doğruluğu %92; ölçüt sağlandı. Bu senaryo da aynı test ortamından geliyor.
 </details>
 
 <details><summary><b>2.</b> Hangi hedefimizi tutturamadık?</summary>

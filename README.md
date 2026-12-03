@@ -114,10 +114,13 @@ Model dosyası (`ml/models/edge/aegis_edge_xgb.pkl`) yoksa modeli eğitin (~15 d
 | Model, ayrı kayıtlar testi | Macro F1 0,829 · yanlış alarm %8,9 · aile doğruluğu %87 | `docs/G1_EDGE_MODEL_RAPORU.md` §7 |
 | Model, karışık trafik testi | Macro F1 0,786 · yanlış alarm %10,1 | aynı |
 | Ayrık veride doğrulama (2,06 M satır, aynı test ortamı) | yanlış alarm %3,2 · tespit %96,2 · aile doğruluğu %93,9 | aynı |
+| Olay motoru, ön kayıtlı son test ² | saatte 3,71 yanlış olay (32 dk'da 2) · 40 atağın 38'i · olayların aile doğruluğu %92 · medyan gecikme 35,5 paket |
 | Olay motoru, ayrı test senaryosu ¹ | saatte 3,75 yanlış olay · 39 atağın 37'si · aile doğruluğu %94 | `docs/G3_BACKEND_RAPORU.md` |
 | Llama 3 raporları (canlı) | 16/16 rapor istenen biçimde · rapor başına 4–10 sn | `docs/G3_BACKEND_RAPORU.md`, `docs/G4_PANEL_RAPORU.md` |
 
 ¹ Kural bu senaryoda seçilmedi, ama senaryo hiç görülmemiş de değil. Senaryo ilk kez ölçüldüğünde (33/39 atak) SQL sonuçları incelendi ve senaryo üreticisinde hata bulundu. Üretici düzeltilip senaryo aynı tohumla yeniden üretildi ve yeniden ölçüldü (37/39). Tahmin modülündeki IP/port temizliğinden sonra ölçüm bir kez daha çalıştırıldı; sonuç aynı çıktı. Senaryo, tasarım sırasında görülen senaryoyla 3.127 (%8), ayar senaryosuyla 730 (%2) kaynak satırı paylaşıyor.
+
+² Önceki senaryolarla hiç ortak satırı olmayan yeni bir senaryoda, kural ve ölçüt ölçümden önce kaydedilip commit edildikten sonra tek kez ölçüldü (`docs/G3_BACKEND_RAPORU.md`). Aynı test ortamından geliyor.
 
 ## Bilinen sınırlılıklar
 

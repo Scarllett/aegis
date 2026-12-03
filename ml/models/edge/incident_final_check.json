@@ -1,0 +1,41 @@
+{
+  "preregistration": "incident_final_preregistration.json",
+  "scenario": "scenario_final.csv",
+  "scenario_sha256": "4d25573e30da72a34e7496e46b05b4dbadc85c55ac498606980607b2c9b353fb",
+  "measured_at": "2026-12-04T01:54:29+0300",
+  "criterion_met": 1.0,
+  "result": {
+    "rule": {
+      "window": 30.0,
+      "min_packets": 20,
+      "evidence": "none",
+      "min_confidence": 0.6,
+      "warmup": 0.0,
+      "idle_close": 15.0
+    },
+    "incidents": 55,
+    "false_incidents": 2,
+    "false_per_hour": 3.71,
+    "independent_bursts": 40,
+    "detected_bursts": 38,
+    "median_delay_packets": 35.5,
+    "true_incidents_family_ok": 0.9245,
+    "mean_bursts_per_true_incident": 1.02,
+    "per_type_detected": {
+      "Backdoor": "4/4",
+      "DDoS_HTTP": "2/4",
+      "DDoS_ICMP": "4/4",
+      "DDoS_TCP": "4/4",
+      "DDoS_UDP": "4/4",
+      "Fingerprinting": "0/0",
+      "MITM": "0/0",
+      "Password": "4/4",
+      "Port_Scanning": "4/4",
+      "Ransomware": "0/0",
+      "SQL_injection": "4/4",
+      "Uploading": "4/4",
+      "Vulnerability_scanner": "4/4",
+      "XSS": "0/0"
+    }
+  }
+}

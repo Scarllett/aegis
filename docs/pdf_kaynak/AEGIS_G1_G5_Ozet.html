@@ -55,6 +55,7 @@
   <tr><td>Model, ayrı kayıtlar testi (15 sınıf)</td><td>Macro F1 0,829 · yanlış alarm %8,9 · aile doğruluğu %87</td></tr>
   <tr><td>Model, karışık trafik testi</td><td>Macro F1 0,786 · yanlış alarm %10,1</td></tr>
   <tr><td>Ayrık veride doğrulama (2,06 milyon satır, aynı test ortamı)</td><td>Yanlış alarm <b>%3,2</b> · saldırı tespiti <b>%96,2</b> · aile doğruluğu %93,9</td></tr>
+  <tr><td>Olay motoru, ön kayıtlı son test: önceki senaryolarla ortak satırı olmayan yeni senaryo (32 dk)</td><td>Saatte <b>3,71</b> yanlış olay (2 olay) · 40 atağın <b>38</b>'i · olayların aile doğruluğu <b>%92</b></td></tr>
   <tr><td>Olay motoru, kuralın seçilmediği ayrı test senaryosu (32 dk)</td><td>Saatte <b>3,75</b> yanlış olay (2 olay) · 39 atağın <b>37</b>'si · olayların aile doğruluğu <b>%94</b> · ~1,7 sn gecikme</td></tr>
   <tr><td>Llama 3 raporları (yerel, RTX 4060)</td><td>Kayıtlı oturumda 16/16 rapor istenen biçimde · rapor başına 4–11 sn</td></tr>
 </table>
@@ -63,7 +64,7 @@
 <ul>
   <li><b>Sızıntı yok:</b> IP, port, zaman ve oturuma özgü alanlar modele verilmedi. Model saldırganın adresini ezberleyemez.</li>
   <li><b>Seçimler önceden yazılmış kurallarla yapıldı:</b> Eşik, ana model ve olay kuralının parametreleri doğrulama veya ayar verisinde seçildi. Olay gruplama tasarımı ise senaryo sonuçları görülerek değiştirildi.</li>
-  <li><b>Ayrık veri:</b> Model, aynı test ortamının eğitimde kullanılmayan 2 milyon satırında doğrulandı (farklı bir ağ değil; gerçek dış doğrulama yapılmadı). Olay kuralı bir senaryoda seçildi, sonucu ayrı bir senaryoda ölçüldü. <b>Sınırı:</b> bu senaryo ilk ölçümden sonra incelendi, üreticideki hata düzeltilip yeniden üretildi ve tekrar ölçüldü (33/39 → 37/39); tasarım sırasında görülen senaryoyla %8 satır paylaşıyor.</li>
+  <li><b>Ayrık veri:</b> Model, aynı test ortamının eğitimde kullanılmayan 2 milyon satırında doğrulandı (farklı bir ağ değil; gerçek dış doğrulama yapılmadı). Olay kuralı bir senaryoda seçildi, sonucu ayrı bir senaryoda ölçüldü. <b>Sınırı:</b> bu senaryo ilk ölçümden sonra incelendi, üreticideki hata düzeltilip yeniden üretildi ve tekrar ölçüldü (33/39 → 37/39); tasarım sırasında görülen senaryoyla %8 satır paylaşıyor. Bu yüzden önceki senaryolarla hiç ortak satırı olmayan yeni bir senaryoda, kural ve ölçüt önceden kaydedilip <b>tek bir son test</b> yapıldı (38/40, saatte 3,71 yanlış olay).</li>
   <li><b>Tutmayan hedefi de yazdık:</b> Karışık eğitimde saldırı tespitinin en fazla ~5 puan düşmesini hedeflemiştik; <span class="bad">7,3 puan düştü</span> (özellikle parola saldırısı ve HTTP seli).</li>
   <li><b>Bulunan hatalar düzeltilip ölçüm yenilendi:</b> Olay motoru saldırganı da hedef sanıyordu. Senaryo üreticisinde son 7 atak arka arkaya geliyordu. Veri setindeki kayık satırlar backend'de reddediliyordu. Hepsi raporlarda.</li>
 </ul>
@@ -98,7 +99,7 @@
 
 <div class="you"><b>Nerede ne var?</b> Çalıştırma: <code>README.md</code> · Sistemi anlamak ve jüri soruları: <code>docs/KOD_REHBERI.md</code> (7 bölüm, 31 "kendini test et" sorusu) · Ayrıntılı sonuçlar: <code>docs/G1_EDGE_MODEL_RAPORU.md</code>, <code>docs/G3_BACKEND_RAPORU.md</code>, <code>docs/G4_PANEL_RAPORU.md</code> · Backend'siz gösterim: <code>npm.cmd run dev:mock</code> (kayıtlı gerçek oturum).</div>
 
-<p class="foot">Ana sonuçlar tablosundaki model ve olay sayıları <code>ml/models/edge/*.json</code> dosyalarından, Llama sonuçları kayıtlı oturumdan alınmıştır. Düzeltilmiş sürüm: 2 Aralık 2026. Sistem tamamen yerelde çalışır; hiçbir veri dış servise gönderilmez.</p>
+<p class="foot">Ana sonuçlar tablosundaki model ve olay sayıları <code>ml/models/edge/*.json</code> dosyalarından, Llama sonuçları kayıtlı oturumdan alınmıştır. Güncellenmiş sürüm: 4 Aralık 2026. Sistem tamamen yerelde çalışır; hiçbir veri dış servise gönderilmez.</p>
 
 </body>
 </html>

@@ -390,3 +390,9 @@ Bu bölüm yalnızca kullanıcı tarafından onaylanmış kararlarla güncelleni
 - Kod rehberindeki soru sayısı 31 (PDF'te 27 yazıyordu).
 - README'de PowerShell için `npm` yerine `npm.cmd`.
 - "Bağımsız dış doğrulama" ifadesi "ayrık veride doğrulama (aynı test ortamı)" olarak düzeltildi: `DNN-EdgeIIoT-dataset.csv` eğitimle aynı test ortamından gelir. README, G1 raporu, kod rehberi, özet PDF, panelin Model Performansı sayfası ve iki kod açıklamasında. Eski günlük kayıtları değiştirilmedi.
+
+### 2026-12-04 — Olay motoru: ön kayıtlı son test
+
+- `scenario.py --exclude-from`: önceki senaryolarla hiç ortak satırı olmayan senaryo üretimi. `scenario_final.csv` (tohum 20261204), ortak satır 0.
+- Kural, ölçüt ve senaryo özeti ölçümden önce `incident_final_preregistration.json` dosyasına yazılıp commit edildi; `incident_eval.py --final` ile tek ölçüm yapıldı.
+- Sonuç: saatte 3,71 yanlış olay, 40 atağın 38'i, aile doğruluğu %92. Ön kayıtlı ölçüt (≤ 6/saat) sağlandı. Sınırı: aynı test ortamı. Ayrıntı: `docs/G3_BACKEND_RAPORU.md`.
