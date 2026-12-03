@@ -1,0 +1,645 @@
+{
+  "version": "3.1.0-edge",
+  "trained_at": "2026-11-22T19:27:19.526479+00:00",
+  "dataset": "Edge-IIoTset (ML-EdgeIIoT-dataset.csv)",
+  "classes": [
+    "Normal",
+    "DDoS_UDP",
+    "DDoS_ICMP",
+    "DDoS_TCP",
+    "DDoS_HTTP",
+    "Port_Scanning",
+    "Fingerprinting",
+    "Vulnerability_scanner",
+    "MITM",
+    "SQL_injection",
+    "XSS",
+    "Uploading",
+    "Ransomware",
+    "Backdoor",
+    "Password"
+  ],
+  "families": [
+    "normal",
+    "ddos",
+    "recon",
+    "mitm",
+    "injection",
+    "malware"
+  ],
+  "experiment": "stateful",
+  "name": "stateful",
+  "policy": "strict",
+  "split": "time",
+  "extra": "stateful",
+  "weighting": "fixed",
+  "relabel": false,
+  "relabeled_counts": {},
+  "indistinguishable_classes": {},
+  "train_rows": 109883,
+  "val_rows": 15697,
+  "test_rows": 31406,
+  "feature_count": 70,
+  "train_seconds": 17.1,
+  "threshold": 0.4,
+  "threshold_curve_val": [
+    {
+      "t": 0.5,
+      "fpr": 0.1523,
+      "detection": 0.9757,
+      "macro_f1": 0.8823
+    },
+    {
+      "t": 0.4,
+      "fpr": 0.0815,
+      "detection": 0.9654,
+      "macro_f1": 0.8868
+    },
+    {
+      "t": 0.3,
+      "fpr": 0.0494,
+      "detection": 0.9526,
+      "macro_f1": 0.8858
+    },
+    {
+      "t": 0.25,
+      "fpr": 0.0477,
+      "detection": 0.9363,
+      "macro_f1": 0.872
+    },
+    {
+      "t": 0.2,
+      "fpr": 0.0403,
+      "detection": 0.9299,
+      "macro_f1": 0.8689
+    },
+    {
+      "t": 0.15,
+      "fpr": 0.0383,
+      "detection": 0.9293,
+      "macro_f1": 0.8692
+    },
+    {
+      "t": 0.1,
+      "fpr": 0.0305,
+      "detection": 0.9267,
+      "macro_f1": 0.869
+    },
+    {
+      "t": 0.07,
+      "fpr": 0.0058,
+      "detection": 0.8534,
+      "macro_f1": 0.8585
+    },
+    {
+      "t": 0.05,
+      "fpr": 0.0041,
+      "detection": 0.8498,
+      "macro_f1": 0.8559
+    },
+    {
+      "t": 0.03,
+      "fpr": 0.0033,
+      "detection": 0.8486,
+      "macro_f1": 0.8555
+    },
+    {
+      "t": 0.02,
+      "fpr": 0.0008,
+      "detection": 0.8452,
+      "macro_f1": 0.8572
+    },
+    {
+      "t": 0.01,
+      "fpr": 0.0,
+      "detection": 0.8378,
+      "macro_f1": 0.854
+    }
+  ],
+  "val": {
+    "macro_f1": 0.8868,
+    "false_alarm_rate": 0.0815,
+    "attack_detection": 0.9654
+  },
+  "test_packet": {
+    "accuracy": 0.8642,
+    "macro_f1": 0.8578,
+    "family_accuracy": 0.8702,
+    "family_macro_f1": 0.8721,
+    "false_alarm_rate": 0.1917,
+    "attack_detection": 0.9556,
+    "per_class": {
+      "Normal": {
+        "precision": 0.7693,
+        "recall": 0.8083,
+        "f1": 0.7883,
+        "support": 4861
+      },
+      "DDoS_UDP": {
+        "precision": 0.9996,
+        "recall": 0.9838,
+        "f1": 0.9917,
+        "support": 2900
+      },
+      "DDoS_ICMP": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2819
+      },
+      "DDoS_TCP": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2050
+      },
+      "DDoS_HTTP": {
+        "precision": 0.7635,
+        "recall": 0.5958,
+        "f1": 0.6693,
+        "support": 2113
+      },
+      "Port_Scanning": {
+        "precision": 0.6252,
+        "recall": 0.999,
+        "f1": 0.7691,
+        "support": 2015
+      },
+      "Fingerprinting": {
+        "precision": 0.5852,
+        "recall": 0.9055,
+        "f1": 0.7109,
+        "support": 201
+      },
+      "Vulnerability_scanner": {
+        "precision": 0.9574,
+        "recall": 0.9365,
+        "f1": 0.9468,
+        "support": 2016
+      },
+      "MITM": {
+        "precision": 0.907,
+        "recall": 0.975,
+        "f1": 0.9398,
+        "support": 80
+      },
+      "SQL_injection": {
+        "precision": 0.8166,
+        "recall": 0.762,
+        "f1": 0.7884,
+        "support": 2063
+      },
+      "XSS": {
+        "precision": 0.9029,
+        "recall": 0.8374,
+        "f1": 0.8689,
+        "support": 2011
+      },
+      "Uploading": {
+        "precision": 0.968,
+        "recall": 0.9713,
+        "f1": 0.9696,
+        "support": 2054
+      },
+      "Ransomware": {
+        "precision": 0.9345,
+        "recall": 0.8943,
+        "f1": 0.9139,
+        "support": 2185
+      },
+      "Backdoor": {
+        "precision": 0.9586,
+        "recall": 0.9304,
+        "f1": 0.9443,
+        "support": 2040
+      },
+      "Password": {
+        "precision": 0.6822,
+        "recall": 0.4835,
+        "f1": 0.5659,
+        "support": 1998
+      }
+    },
+    "per_family": {
+      "normal": {
+        "precision": 0.7693,
+        "recall": 0.8083,
+        "f1": 0.7883,
+        "support": 4861
+      },
+      "ddos": {
+        "precision": 0.9583,
+        "recall": 0.9088,
+        "f1": 0.9329,
+        "support": 9882
+      },
+      "recon": {
+        "precision": 0.7469,
+        "recall": 0.9712,
+        "f1": 0.8444,
+        "support": 4232
+      },
+      "mitm": {
+        "precision": 0.907,
+        "recall": 0.975,
+        "f1": 0.9398,
+        "support": 80
+      },
+      "injection": {
+        "precision": 0.9159,
+        "recall": 0.8745,
+        "f1": 0.8947,
+        "support": 6128
+      },
+      "malware": {
+        "precision": 0.8883,
+        "recall": 0.7832,
+        "f1": 0.8325,
+        "support": 6223
+      }
+    },
+    "confusion_matrix": [
+      [
+        3929,
+        1,
+        0,
+        0,
+        302,
+        56,
+        31,
+        26,
+        8,
+        102,
+        119,
+        0,
+        3,
+        80,
+        204
+      ],
+      [
+        0,
+        2853,
+        0,
+        0,
+        0,
+        0,
+        47,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2819,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2050,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        159,
+        0,
+        0,
+        0,
+        1259,
+        430,
+        0,
+        3,
+        0,
+        61,
+        0,
+        0,
+        0,
+        0,
+        201
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2013,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        182,
+        0,
+        0,
+        0,
+        6,
+        0,
+        6,
+        2,
+        0
+      ],
+      [
+        51,
+        0,
+        0,
+        0,
+        2,
+        22,
+        0,
+        1888,
+        0,
+        21,
+        2,
+        18,
+        0,
+        0,
+        12
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        78,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        251,
+        0,
+        0,
+        0,
+        0,
+        188,
+        0,
+        0,
+        0,
+        1572,
+        20,
+        0,
+        0,
+        0,
+        32
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        1,
+        157,
+        3,
+        8,
+        0,
+        39,
+        1684,
+        45,
+        69,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        4,
+        47,
+        0,
+        3,
+        1,
+        1995,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        193,
+        34,
+        0,
+        0,
+        0,
+        4,
+        0,
+        1954,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        60,
+        7,
+        0,
+        0,
+        0,
+        16,
+        3,
+        56,
+        1898,
+        0
+      ],
+      [
+        712,
+        0,
+        0,
+        0,
+        83,
+        96,
+        1,
+        0,
+        0,
+        127,
+        13,
+        0,
+        0,
+        0,
+        966
+      ]
+    ],
+    "family_confusion_matrix": [
+      [
+        3929,
+        303,
+        113,
+        8,
+        221,
+        287
+      ],
+      [
+        159,
+        8981,
+        480,
+        0,
+        61,
+        201
+      ],
+      [
+        51,
+        2,
+        4110,
+        0,
+        47,
+        22
+      ],
+      [
+        0,
+        0,
+        2,
+        78,
+        0,
+        0
+      ],
+      [
+        256,
+        3,
+        407,
+        0,
+        5359,
+        103
+      ],
+      [
+        712,
+        83,
+        391,
+        0,
+        163,
+        4874
+      ]
+    ]
+  },
+  "test_packet_argmax": {
+    "accuracy": 0.8649,
+    "macro_f1": 0.8578,
+    "false_alarm_rate": 0.193,
+    "attack_detection": 0.955
+  },
+  "test_flow": {
+    "flows": 18681,
+    "normal_flows": 3898,
+    "accuracy": 0.8523,
+    "macro_f1": 0.7766,
+    "false_alarm_rate": 0.2083,
+    "attack_detection": 0.9436
+  },
+  "top_features_gain": [
+    [
+      "pkt_sql",
+      792.63
+    ],
+    [
+      "http.content_length",
+      508.52
+    ],
+    [
+      "mqtt.hdrflags",
+      454.01
+    ],
+    [
+      "udp.time_delta",
+      207.43
+    ],
+    [
+      "mqtt.msgtype",
+      181.35
+    ],
+    [
+      "tcp.len",
+      134.74
+    ],
+    [
+      "http.request.method_TRACE",
+      102.76
+    ],
+    [
+      "http.request.version_HTTP/1.0",
+      93.67
+    ],
+    [
+      "flow_http_req",
+      90.5
+    ],
+    [
+      "mqtt.len",
+      87.64
+    ],
+    [
+      "pkt_auth",
+      74.09
+    ],
+    [
+      "flow_max_entropy",
+      67.1
+    ],
+    [
+      "http.request.method_0",
+      66.84
+    ],
+    [
+      "dst_distinct_srcs",
+      57.9
+    ],
+    [
+      "http.request.method_GET",
+      57.39
+    ]
+  ]
+}

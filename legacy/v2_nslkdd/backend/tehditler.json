@@ -1,0 +1,6 @@
+[
+  {"kategori": "DoS", "aciklama": "Hizmet aksatma saldırısı (Denial of Service). Sistemin kaynaklarını tüketerek erişilemez hale getirir.", "cozum": "Trafik filtreleme kurallarını sıkılaştırın, rate limiting (hız sınırlaması) uygulayın ve gereksiz portları kapatın."},
+  {"kategori": "Probe", "aciklama": "Ağ taraması ve keşif (Port Scanning vb.). Saldırgan sistemdeki zafiyetleri bulmaya çalışır.", "cozum": "Güvenlik duvarı loglarını inceleyin, dışarıya açık portları kısıtlayın ve IDS/IPS sistemindeki tarama alarmlarını kontrol edin."},
+  {"kategori": "R2L", "aciklama": "Uzaktan yerel ağa sızma (Remote to Local). Yetkisiz bir kullanıcının sisteme erişim sağlaması.", "cozum": "Tüm hesaplarda 2FA zorunlu kılın, varsayılan parolaları değiştirin ve şüpheli IP adreslerini anında engelleyin."},
+  {"kategori": "U2R", "aciklama": "Yetki yükseltme (User to Root). Standart bir kullanıcının yönetici (root) hakları elde etmesi.", "cozum": "Sistem güncellemelerini ve yama yönetimini derhal yapın, root erişim loglarını denetleyin ve ayrıcalıklı erişim yönetimini (PAM) sıkılaştırın."}
+]

@@ -1,0 +1,84 @@
+{
+  "version": "2.0.0-multiclass",
+  "trained_at": "2026-11-11T17:25:55.832947+00:00",
+  "dataset": "NSL-KDD (KDDTrain+ / KDDTest+)",
+  "classes": [
+    "Normal",
+    "DoS",
+    "Probe",
+    "R2L",
+    "U2R"
+  ],
+  "accuracy": 0.786,
+  "macro_f1": 0.5602,
+  "binary_accuracy": 0.7995,
+  "per_class": {
+    "Normal": {
+      "precision": 0.6897,
+      "recall": 0.9715,
+      "f1": 0.8067,
+      "support": 9711
+    },
+    "DoS": {
+      "precision": 0.9643,
+      "recall": 0.8407,
+      "f1": 0.8983,
+      "support": 7458
+    },
+    "Probe": {
+      "precision": 0.8317,
+      "recall": 0.6898,
+      "f1": 0.7541,
+      "support": 2421
+    },
+    "R2L": {
+      "precision": 0.9822,
+      "recall": 0.1202,
+      "f1": 0.2142,
+      "support": 2754
+    },
+    "U2R": {
+      "precision": 0.7368,
+      "recall": 0.07,
+      "f1": 0.1279,
+      "support": 200
+    }
+  },
+  "confusion_matrix": [
+    [
+      9434,
+      67,
+      206,
+      2,
+      2
+    ],
+    [
+      1060,
+      6270,
+      128,
+      0,
+      0
+    ],
+    [
+      586,
+      165,
+      1670,
+      0,
+      0
+    ],
+    [
+      2418,
+      0,
+      2,
+      331,
+      3
+    ],
+    [
+      180,
+      0,
+      2,
+      4,
+      14
+    ]
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "_note": "AEGIS bilgi tabanı sürüm 3 (Edge-IIoTset, 5 aile + 14 tür). Genel kabul görmüş müdahale uygulamalarına dayanan özet rehberdir; NIST SP 800-61 olay müdahale aşamaları (tespit-analiz, sınırlama, temizleme, kurtarma) sırasıyla yazılmıştır. MITRE ATT&CK numaraları yalnızca eşleşmenin açık olduğu türlerde verilmiştir. 'aksiyonlar' alanı, analist onayıyla simüle güvenlik duvarına gönderilebilecek aksiyon kodlarıdır (aksiyon_kodlari bölümüne bakınız). Eski NSL-KDD bilgi tabanı: legacy/v2_nslkdd/backend/tehditler.json",
+  "version": 3,
+  "aksiyon_kodlari": {
+    "kaynak_ip_engelle": "Saldırı kaynağının IP adresini güvenlik duvarında engelle",
+    "oran_sinirla": "Hedef servise gelen trafiğe hız sınırı uygula",
+    "port_kapat": "Kullanılmayan veya saldırıya açık portu kapat",
+    "varligi_izole_et": "Etkilenen varlığı ağ bölütünden ayır (karantina VLAN)",
+    "hesap_kilitle": "Hedeflenen kullanıcı hesabını geçici olarak kilitle",
+    "waf_kurali_ekle": "Web uygulama güvenlik duvarına imza/kural ekle",
+    "arp_statik_kayit": "Kritik cihazlar için statik ARP kaydı ve anahtarda ARP denetimi",
+    "izlemeyi_artir": "Hedef varlıkta kayıt ve izleme düzeyini artır"
+  },
+  "belgeler": [
+    {
+      "id": "aile-ddos", "aile": "ddos", "tur": null,
+      "baslik": "DoS/DDoS: hizmet aksatma",
+      "aciklama": "Hedef sunucunun ağ bağlantısını veya işlem kaynaklarını tüketerek hizmeti kesintiye uğratır. Limanda vinç telemetrisi, terminal işletim sistemi veya acente portalı erişilemez hâle gelirse operasyon durur.",
+      "belirtiler": ["kısa sürede çok sayıda paket", "çok sayıda veya sahte kaynak adresi", "yanıt sürelerinde artış ve zaman aşımları"],
+      "mudahale": [
+        "Tespit: hedef varlığı, protokolü ve trafiğin büyüklüğünü doğrula; kaynakların sahte olup olmadığını değerlendir.",
+        "Sınırlama: hedef servise hız sınırı uygula; tekil kaynaklardan geliyorsa kaynak adresleri engelle; sahte kaynaklı selde üst bağlantı sağlayıcıdan filtreleme iste.",
+        "Temizleme: saldırıya açık kalan gereksiz servisleri ve portları kapat.",
+        "Kurtarma: servisin yeniden erişilebilir olduğunu doğrula, kapasite ve hız sınırı değerlerini gözden geçir."
+      ],
+      "aksiyonlar": ["oran_sinirla", "kaynak_ip_engelle", "port_kapat", "izlemeyi_artir"],
+      "mitre": ["T1498 Network Denial of Service", "T1499 Endpoint Denial of Service"]
+    },
+    {
+      "id": "tur-ddos-udp", "aile": "ddos", "tur": "DDoS_UDP",
+      "baslik": "UDP seli",
+      "aciklama": "Rastgele portlara yoğun UDP paketi gönderilir; hedef her pakete yanıt üretmeye çalışırken kaynakları tükenir. Bu veri setinde paketlerin çoğu IP bilgisi taşımadığı için olay 'Liman Ağ Altyapısı' varlığına düşer.",
+      "belirtiler": ["çok sayıda UDP paketi", "rastgele hedef portlar"],
+      "mudahale": [
+        "Kullanılmayan UDP servislerini kapat ve UDP trafiğine hız sınırı uygula.",
+        "Sınır cihazında yalnızca gerekli UDP portlarına (ör. NTP, DNS) izin ver."
+      ],
+      "aksiyonlar": ["oran_sinirla", "port_kapat"], "mitre": ["T1498.001 Direct Network Flood"]
+    },
+    {
+      "id": "tur-ddos-icmp", "aile": "ddos", "tur": "DDoS_ICMP",
+      "baslik": "ICMP seli",
+      "aciklama": "Çok sayıda ve genellikle sahte kaynaklı ICMP (ping) paketiyle hedefin bant genişliği tüketilir.",
+      "belirtiler": ["yoğun ICMP yankı istekleri", "çok sayıda farklı dış kaynak adresi"],
+      "mudahale": [
+        "Sınır cihazında ICMP trafiğine hız sınırı uygula; gerekmiyorsa dışarıdan gelen ICMP yankı isteklerini engelle.",
+        "Kaynaklar sahteyse tek tek engellemek yerine filtrelemeyi bağlantı sağlayıcıyla koordine et."
+      ],
+      "aksiyonlar": ["oran_sinirla", "izlemeyi_artir"], "mitre": ["T1498.001 Direct Network Flood"]
+    },
+    {
+      "id": "tur-ddos-tcp", "aile": "ddos", "tur": "DDoS_TCP",
+      "baslik": "TCP SYN seli",
+      "aciklama": "Tamamlanmayan çok sayıda TCP bağlantı isteğiyle hedefin bağlantı tablosu doldurulur.",
+      "belirtiler": ["çok sayıda SYN paketi", "tamamlanmayan bağlantılar", "sahte kaynak adresleri"],
+      "mudahale": [
+        "Hedef sunucuda SYN çerezlerini etkinleştir ve yarı açık bağlantı zaman aşımını kısalt.",
+        "Hedef porta gelen yeni bağlantılara hız sınırı uygula."
+      ],
+      "aksiyonlar": ["oran_sinirla", "izlemeyi_artir"], "mitre": ["T1499.001 OS Exhaustion Flood"]
+    },
+    {
+      "id": "tur-ddos-http", "aile": "ddos", "tur": "DDoS_HTTP",
+      "baslik": "HTTP seli",
+      "aciklama": "Geçerli görünen çok sayıda HTTP isteğiyle web uygulamasının işlem kapasitesi tüketilir. Limanda bu, acente ve gümrük portalını (PCS) etkiler.",
+      "belirtiler": ["aynı kaynaktan yüksek hızda HTTP isteği", "aynı sayfaya tekrarlanan istekler"],
+      "mudahale": [
+        "Web sunucusunda istemci başına istek hızını sınırla; kaynak adresi tekilse engelle.",
+        "Web uygulama güvenlik duvarına hız ve davranış kuralı ekle."
+      ],
+      "aksiyonlar": ["oran_sinirla", "kaynak_ip_engelle", "waf_kurali_ekle"], "mitre": ["T1499.002 Service Exhaustion Flood"]
+    },
+    {
+      "id": "aile-recon", "aile": "recon", "tur": null,
+      "baslik": "Keşif: tarama ve parmak izi çıkarma",
+      "aciklama": "Saldırgan açık portları, çalışan servisleri ve zafiyetleri öğrenmeye çalışır. Doğrudan zarar vermez, ama genellikle bir saldırının ilk adımıdır; aynı kaynaktan sonraki olaylar dikkatle izlenmelidir.",
+      "belirtiler": ["tek kaynaktan çok sayıda port veya adrese bağlantı denemesi", "yarıda kalan bağlantılar", "otomatik tarayıcı istekleri"],
+      "mudahale": [
+        "Tespit: taramanın kaynağını ve hangi varlıkların tarandığını belirle.",
+        "Sınırlama: kaynak adresi engelle veya izlemeye al.",
+        "Temizleme: taramada görünen gereksiz açık portları kapat; bulunan zafiyetleri yamala.",
+        "Kurtarma: aynı kaynaktan gelecek saldırı olaylarını yakından izle."
+      ],
+      "aksiyonlar": ["kaynak_ip_engelle", "port_kapat", "izlemeyi_artir"],
+      "mitre": ["T1046 Network Service Discovery", "T1595 Active Scanning"]
+    },
+    {
+      "id": "tur-port-scanning", "aile": "recon", "tur": "Port_Scanning",
+      "baslik": "Port taraması",
+      "aciklama": "Hedefteki açık portlar sırayla denenir (ör. SYN taraması).",
+      "belirtiler": ["tek kaynaktan çok sayıda farklı hedef port"],
+      "mudahale": ["Kaynak adresi engelle ve hedefte yalnızca gerekli portların açık olduğunu doğrula."],
+      "aksiyonlar": ["kaynak_ip_engelle", "port_kapat"], "mitre": ["T1046 Network Service Discovery"]
+    },
+    {
+      "id": "tur-fingerprinting", "aile": "recon", "tur": "Fingerprinting",
+      "baslik": "İşletim sistemi ve servis parmak izi",
+      "aciklama": "Paket yanıtlarındaki farklardan hedefin işletim sistemi ve servis sürümleri çıkarılır.",
+      "belirtiler": ["olağandışı bayrak bileşimleri taşıyan paketler", "ICMP ve TCP sorgularının birlikte gelmesi"],
+      "mudahale": ["Kaynağı engelle; servis sürüm bilgisini (banner) gizle; sürümü eski olan servisleri güncelle."],
+      "aksiyonlar": ["kaynak_ip_engelle", "izlemeyi_artir"], "mitre": ["T1592 Gather Victim Host Information"]
+    },
+    {
+      "id": "tur-vulnerability-scanner", "aile": "recon", "tur": "Vulnerability_scanner",
+      "baslik": "Zafiyet taraması",
+      "aciklama": "Otomatik araçlar web uygulamasında bilinen zafiyetleri ve hassas dosya yollarını dener.",
+      "belirtiler": ["kısa sürede çok sayıda farklı URL isteği", "dizin geçişi (../) denemeleri", "hata yanıtlarında artış"],
+      "mudahale": [
+        "Kaynağı engelle ve web uygulama güvenlik duvarına tarayıcı imzalarını ekle.",
+        "Taranan uygulamanın yamalarının güncel olduğunu doğrula."
+      ],
+      "aksiyonlar": ["kaynak_ip_engelle", "waf_kurali_ekle"], "mitre": ["T1595.002 Vulnerability Scanning"]
+    },
+    {
+      "id": "aile-mitm", "aile": "mitm", "tur": null,
+      "baslik": "Ortadaki adam (MITM)",
+      "aciklama": "Saldırgan iki cihaz arasındaki trafiğin arasına girerek dinler veya değiştirir. Limanda sensör ve vinç telemetrisinin değiştirilmesi, yanlış operasyon kararlarına yol açabilir.",
+      "belirtiler": ["ARP tablolarında aynı IP için değişen donanım adresi", "beklenmeyen ARP yanıtları"],
+      "mudahale": [
+        "Tespit: değişen ARP kayıtlarını ve şüpheli donanım adresini belirle.",
+        "Sınırlama: şüpheli cihazın bağlı olduğu anahtar portunu kapat veya bölütten ayır.",
+        "Temizleme: kritik cihazlar için statik ARP kayıtları tanımla; anahtarlarda dinamik ARP denetimini etkinleştir.",
+        "Kurtarma: etkilenen oturumların parola ve anahtarlarını yenile; telemetri verisinin bütünlüğünü kontrol et."
+      ],
+      "aksiyonlar": ["arp_statik_kayit", "varligi_izole_et", "izlemeyi_artir"],
+      "mitre": ["T1557.002 ARP Cache Poisoning"]
+    },
+    {
+      "id": "tur-mitm", "aile": "mitm", "tur": "MITM",
+      "baslik": "ARP zehirlemesi",
+      "aciklama": "Sahte ARP yanıtlarıyla trafik saldırganın makinesine yönlendirilir. Bu veri setinde paketler IP bilgisi taşımadığı için olay genellikle 'Liman Ağ Altyapısı' varlığına düşer.",
+      "belirtiler": ["yoğun ARP yanıtı", "aynı IP için birden fazla donanım adresi"],
+      "mudahale": ["Statik ARP kayıtları ve anahtar düzeyinde ARP denetimi uygula; şüpheli portu kapat."],
+      "aksiyonlar": ["arp_statik_kayit", "varligi_izole_et"], "mitre": ["T1557.002 ARP Cache Poisoning"]
+    },
+    {
+      "id": "aile-injection", "aile": "injection", "tur": null,
+      "baslik": "Enjeksiyon: web uygulaması saldırıları",
+      "aciklama": "Kullanıcı girdisi üzerinden uygulamaya kod veya sorgu sokulur ya da kötü amaçlı dosya yüklenir. Limanda acente ve gümrük portalındaki (PCS) veriler sızdırılabilir veya değiştirilebilir.",
+      "belirtiler": ["URL veya form alanlarında SQL ya da betik kalıpları", "dosya yükleme istekleri", "uygulama hata yanıtları"],
+      "mudahale": [
+        "Tespit: hedeflenen sayfayı, parametreyi ve isteklerin başarılı olup olmadığını uygulama kayıtlarından doğrula.",
+        "Sınırlama: kaynağı engelle; web uygulama güvenlik duvarına ilgili kuralı ekle.",
+        "Temizleme: zafiyetli kodu düzelt (parametreli sorgu, çıktı kodlama, dosya türü denetimi); yüklenen dosyaları kaldır.",
+        "Kurtarma: veritabanı ve uygulama bütünlüğünü kontrol et; sızıntı varsa ilgili tarafları bilgilendir."
+      ],
+      "aksiyonlar": ["kaynak_ip_engelle", "waf_kurali_ekle", "izlemeyi_artir"],
+      "mitre": ["T1190 Exploit Public-Facing Application"]
+    },
+    {
+      "id": "tur-sql-injection", "aile": "injection", "tur": "SQL_injection",
+      "baslik": "SQL enjeksiyonu",
+      "aciklama": "Form veya URL parametrelerine SQL ifadeleri eklenerek veritabanı sorguları değiştirilir.",
+      "belirtiler": ["UNION SELECT, OR 1=1 gibi kalıplar", "veritabanı hata mesajları"],
+      "mudahale": [
+        "Parametreli sorgulara geç; veritabanı kullanıcısının yetkilerini en aza indir.",
+        "Veritabanı kayıtlarında yetkisiz okuma ve değiştirme olup olmadığını kontrol et."
+      ],
+      "aksiyonlar": ["kaynak_ip_engelle", "waf_kurali_ekle"], "mitre": ["T1190 Exploit Public-Facing Application"]
+    },
+    {
+      "id": "tur-xss", "aile": "injection", "tur": "XSS",
+      "baslik": "Siteler arası betik çalıştırma (XSS)",
+      "aciklama": "Sayfaya betik kodu eklenerek diğer kullanıcıların tarayıcısında çalıştırılır; oturum bilgileri çalınabilir.",
+      "belirtiler": ["<script> veya olay işleyicisi içeren parametreler"],
+      "mudahale": [
+        "Çıktı kodlaması ve içerik güvenlik politikası (CSP) uygula.",
+        "Etkilenmiş olabilecek kullanıcı oturumlarını sonlandır."
+      ],
+      "aksiyonlar": ["kaynak_ip_engelle", "waf_kurali_ekle"], "mitre": []
+    },
+    {
+      "id": "tur-uploading", "aile": "injection", "tur": "Uploading",
+      "baslik": "Kötü amaçlı dosya yükleme",
+      "aciklama": "Dosya yükleme özelliği kullanılarak sunucuya çalıştırılabilir dosya (ör. web kabuğu) yerleştirilir.",
+      "belirtiler": ["multipart/form-data ile çalıştırılabilir dosya yükleme", "yüklenen dosyaya hemen ardından erişim"],
+      "mudahale": [
+        "Yüklenen dosyaları bul ve kaldır; yükleme dizininde çalıştırmayı kapat.",
+        "Dosya türü ve boyut denetimi ekle; sunucuyu web kabuğu izleri için tara."
+      ],
+      "aksiyonlar": ["kaynak_ip_engelle", "waf_kurali_ekle", "varligi_izole_et"], "mitre": ["T1505.003 Web Shell"]
+    },
+    {
+      "id": "aile-malware", "aile": "malware", "tur": null,
+      "baslik": "Kötü amaçlı yazılım ve hesap ele geçirme",
+      "aciklama": "Arka kapı, fidye yazılımı veya parola saldırısıyla sistemin kontrolü ele geçirilir. Limanda terminal ve OT sistemlerinin kilitlenmesi operasyonu günlerce durdurabilir; bu aile en yüksek önceliktedir.",
+      "belirtiler": ["kurbanın dış veya şüpheli bir adrese kendisinin bağlanması", "şifreli ve rastgele görünen veri akışı", "tekrarlanan oturum açma denemeleri"],
+      "mudahale": [
+        "Tespit: etkilenen varlığı ve bağlandığı adresleri belirle; yayılma olup olmadığını kontrol et.",
+        "Sınırlama: etkilenen varlığı ağdan ayır; saldırganın adresini engelle.",
+        "Temizleme: kötü amaçlı yazılımı temizle veya sistemi temiz imajdan yeniden kur; ele geçirilmiş parolaları sıfırla.",
+        "Kurtarma: yedeklerin temiz olduğunu doğruladıktan sonra geri yükle; varlığı izleme altında ağa geri al."
+      ],
+      "aksiyonlar": ["varligi_izole_et", "kaynak_ip_engelle", "hesap_kilitle", "izlemeyi_artir"],
+      "mitre": []
+    },
+    {
+      "id": "tur-ransomware", "aile": "malware", "tur": "Ransomware",
+      "baslik": "Fidye yazılımı",
+      "aciklama": "Dosyalar şifrelenir ve fidye istenir. Yayılmayı durdurmak için hızlı izolasyon kritiktir.",
+      "belirtiler": ["kurbanın şüpheli adrese bağlanması", "yüksek entropili veri aktarımı", "dosyalarda toplu değişiklik"],
+      "mudahale": [
+        "Etkilenen varlığı derhal ağdan ayır; paylaşımlı sürücülere erişimi kes.",
+        "Yedeklerin şifrelenmediğini doğrula; fidye ödemeden önce kurumun olay müdahale prosedürünü uygula."
+      ],
+      "aksiyonlar": ["varligi_izole_et", "kaynak_ip_engelle"], "mitre": ["T1486 Data Encrypted for Impact"]
+    },
+    {
+      "id": "tur-backdoor", "aile": "malware", "tur": "Backdoor",
+      "baslik": "Arka kapı",
+      "aciklama": "Saldırgana sürekli uzaktan erişim sağlayan bir bağlantı kurulur; bu veri setinde kurban saldırganın dinlediği porta kendisi bağlanır (ters bağlantı).",
+      "belirtiler": ["kurbandan alışılmadık bir porta giden uzun süreli bağlantı", "düzenli aralıklarla tekrarlanan bağlantılar"],
+      "mudahale": [
+        "Bağlantının gittiği adresi engelle; varlığı ağdan ayır.",
+        "Kalıcılık mekanizmalarını (servis, zamanlanmış görev, başlangıç kaydı) bul ve kaldır."
+      ],
+      "aksiyonlar": ["kaynak_ip_engelle", "varligi_izole_et"], "mitre": []
+    },
+    {
+      "id": "tur-password", "aile": "malware", "tur": "Password",
+      "baslik": "Parola saldırısı",
+      "aciklama": "Oturum açma sayfasına çok sayıda parola denenir (kaba kuvvet veya sözlük saldırısı).",
+      "belirtiler": ["kısa sürede çok sayıda başarısız oturum açma", "aynı kaynaktan oturum açma isteklerinin tekrarı"],
+      "mudahale": [
+        "Kaynağı engelle; hedeflenen hesabı geçici olarak kilitle.",
+        "Başarılı bir giriş olduysa parolayı sıfırla ve çok faktörlü doğrulamayı zorunlu kıl."
+      ],
+      "aksiyonlar": ["kaynak_ip_engelle", "hesap_kilitle", "oran_sinirla"], "mitre": ["T1110 Brute Force"]
+    }
+  ]
+}

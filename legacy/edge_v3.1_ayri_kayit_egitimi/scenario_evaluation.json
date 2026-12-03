@@ -1,0 +1,193 @@
+{
+  "scenario": "scenario_mixed.csv",
+  "packets": 39877,
+  "scored_packets": 35478,
+  "sim_minutes": 33.2,
+  "packet_level": {
+    "false_alarm_rate": 0.3609,
+    "attack_detection": 0.9809,
+    "correct_type_on_attacks": 0.5685,
+    "correct_family_on_attacks": 0.6325,
+    "per_type": {
+      "Backdoor": {
+        "packets": 339,
+        "detected": 0.9941,
+        "correct_type": 0.528,
+        "correct_family": 0.8968
+      },
+      "DDoS_HTTP": {
+        "packets": 594,
+        "detected": 0.9478,
+        "correct_type": 0.4764,
+        "correct_family": 0.4781
+      },
+      "DDoS_ICMP": {
+        "packets": 503,
+        "detected": 1.0,
+        "correct_type": 0.9563,
+        "correct_family": 0.9563
+      },
+      "DDoS_TCP": {
+        "packets": 488,
+        "detected": 1.0,
+        "correct_type": 0.9918,
+        "correct_family": 0.9918
+      },
+      "DDoS_UDP": {
+        "packets": 540,
+        "detected": 1.0,
+        "correct_type": 0.1185,
+        "correct_family": 0.1185
+      },
+      "Password": {
+        "packets": 628,
+        "detected": 0.9427,
+        "correct_type": 0.1975,
+        "correct_family": 0.1975
+      },
+      "Port_Scanning": {
+        "packets": 304,
+        "detected": 0.9375,
+        "correct_type": 0.1875,
+        "correct_family": 0.2599
+      },
+      "SQL_injection": {
+        "packets": 498,
+        "detected": 1.0,
+        "correct_type": 0.6225,
+        "correct_family": 0.7751
+      },
+      "Uploading": {
+        "packets": 489,
+        "detected": 0.9816,
+        "correct_type": 0.4663,
+        "correct_family": 0.681
+      },
+      "Vulnerability_scanner": {
+        "packets": 558,
+        "detected": 1.0,
+        "correct_type": 0.9552,
+        "correct_family": 0.9552
+      },
+      "XSS": {
+        "packets": 199,
+        "detected": 0.995,
+        "correct_type": 0.8995,
+        "correct_family": 0.8995
+      }
+    }
+  },
+  "incident_rule": [
+    {
+      "threshold_packets": 1,
+      "incidents_total": 718,
+      "false_incidents": 292,
+      "false_incidents_per_hour": 527.2,
+      "independent_bursts": 39,
+      "bursts_detected": 33,
+      "burst_detection_rate": 0.8462,
+      "median_detection_delay_packets": 5.0,
+      "per_type_detected": {
+        "Backdoor": "3/4",
+        "DDoS_HTTP": "3/4",
+        "DDoS_ICMP": "4/4",
+        "DDoS_TCP": "4/4",
+        "DDoS_UDP": "4/4",
+        "Password": "3/4",
+        "Port_Scanning": "1/3",
+        "SQL_injection": "4/4",
+        "Uploading": "3/4",
+        "Vulnerability_scanner": "4/4"
+      }
+    },
+    {
+      "threshold_packets": 3,
+      "incidents_total": 285,
+      "false_incidents": 228,
+      "false_incidents_per_hour": 411.7,
+      "independent_bursts": 39,
+      "bursts_detected": 27,
+      "burst_detection_rate": 0.6923,
+      "median_detection_delay_packets": 11.0,
+      "per_type_detected": {
+        "Backdoor": "3/4",
+        "DDoS_HTTP": "3/4",
+        "DDoS_ICMP": "3/4",
+        "DDoS_TCP": "2/4",
+        "DDoS_UDP": "0/4",
+        "Password": "3/4",
+        "Port_Scanning": "2/3",
+        "SQL_injection": "4/4",
+        "Uploading": "3/4",
+        "Vulnerability_scanner": "4/4"
+      }
+    },
+    {
+      "threshold_packets": 5,
+      "incidents_total": 266,
+      "false_incidents": 210,
+      "false_incidents_per_hour": 379.2,
+      "independent_bursts": 39,
+      "bursts_detected": 28,
+      "burst_detection_rate": 0.7179,
+      "median_detection_delay_packets": 17.5,
+      "per_type_detected": {
+        "Backdoor": "3/4",
+        "DDoS_HTTP": "3/4",
+        "DDoS_ICMP": "3/4",
+        "DDoS_TCP": "3/4",
+        "DDoS_UDP": "0/4",
+        "Password": "3/4",
+        "Port_Scanning": "2/3",
+        "SQL_injection": "4/4",
+        "Uploading": "3/4",
+        "Vulnerability_scanner": "4/4"
+      }
+    },
+    {
+      "threshold_packets": 10,
+      "incidents_total": 244,
+      "false_incidents": 187,
+      "false_incidents_per_hour": 337.6,
+      "independent_bursts": 39,
+      "bursts_detected": 26,
+      "burst_detection_rate": 0.6667,
+      "median_detection_delay_packets": 29.5,
+      "per_type_detected": {
+        "Backdoor": "3/4",
+        "DDoS_HTTP": "3/4",
+        "DDoS_ICMP": "3/4",
+        "DDoS_TCP": "3/4",
+        "DDoS_UDP": "0/4",
+        "Password": "3/4",
+        "Port_Scanning": "1/3",
+        "SQL_injection": "4/4",
+        "Uploading": "3/4",
+        "Vulnerability_scanner": "3/4"
+      }
+    },
+    {
+      "threshold_packets": 20,
+      "incidents_total": 209,
+      "false_incidents": 160,
+      "false_incidents_per_hour": 288.9,
+      "independent_bursts": 39,
+      "bursts_detected": 24,
+      "burst_detection_rate": 0.6154,
+      "median_detection_delay_packets": 56.5,
+      "per_type_detected": {
+        "Backdoor": "3/4",
+        "DDoS_HTTP": "2/4",
+        "DDoS_ICMP": "3/4",
+        "DDoS_TCP": "3/4",
+        "DDoS_UDP": "0/4",
+        "Password": "3/4",
+        "Port_Scanning": "0/3",
+        "SQL_injection": "4/4",
+        "Uploading": "2/4",
+        "Vulnerability_scanner": "4/4"
+      }
+    }
+  ],
+  "prediction_seconds": 11.4
+}

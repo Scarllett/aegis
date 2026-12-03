@@ -1,0 +1,192 @@
+{
+  "_note": "KURGUSAL liman varlık envanteri. Gerçek bir limana ait değildir. Backend (aegis_api/assets.py) ve frontend (src/config/portAssets.js) bu dosyayı okur. 'services' eski NSL-KDD servis eşlemesidir; 'edge_endpoints' Edge-IIoTset test ortamındaki adresleri varlıklara bağlar (sırayla ilk eşleşen kural). 192.168.0.170 bilerek YOKTUR: Edge-IIoTset test ortamının saldırgan makinesidir; envanterde olmayan adres kurban sayılmaz.",
+  "port_name": "Örnek Liman",
+  "assets": [
+    {
+      "id": "tos",
+      "name": "Terminal İşletim Sistemi",
+      "short": "TOS",
+      "zone": "Liman binası · IT",
+      "criticality": "critical",
+      "description": "Konteyner planlama, rıhtım ve saha operasyonları.",
+      "services": [
+        "private",
+        "sql_net",
+        "other",
+        "supdup",
+        "ctf",
+        "efs",
+        "sunrpc",
+        "ldap",
+        "pm_dump",
+        "printer",
+        "vmnet",
+        "iso_tsap",
+        "csnet_ns",
+        "hostnames",
+        "name",
+        "systat",
+        "netstat"
+      ]
+    },
+    {
+      "id": "ot",
+      "name": "Vinç ve Otomasyon (OT)",
+      "short": "Vinç-OT",
+      "zone": "Rıhtım",
+      "criticality": "critical",
+      "description": "STS vinçleri, PLC ve uzaktan bakım erişimi.",
+      "services": [
+        "telnet",
+        "login",
+        "shell",
+        "exec",
+        "uucp",
+        "uucp_path",
+        "kshell",
+        "klogin",
+        "ssh",
+        "tftp_u",
+        "echo",
+        "discard",
+        "daytime",
+        "time"
+      ]
+    },
+    {
+      "id": "vts",
+      "name": "Gemi Trafik Hizmetleri (VTS/AIS)",
+      "short": "VTS",
+      "zone": "VTS kulesi",
+      "criticality": "critical",
+      "description": "Gemi trafik izleme, AIS alıcıları ve radar ağı.",
+      "services": [
+        "ecr_i",
+        "eco_i",
+        "urp_i",
+        "tim_i",
+        "ntp_u",
+        "domain_u",
+        "red_i",
+        "urh_i"
+      ]
+    },
+    {
+      "id": "pcs",
+      "name": "Liman Topluluk Sistemi (PCS)",
+      "short": "PCS",
+      "zone": "Liman binası · IT",
+      "criticality": "high",
+      "description": "Gümrük, acente ve lojistik EDI veri alışverişi.",
+      "services": [
+        "ftp",
+        "ftp_data",
+        "smtp",
+        "pop_3",
+        "imap4",
+        "auth",
+        "pop_2",
+        "nntp",
+        "courier",
+        "mtp",
+        "nnsp"
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "Kapı Otomasyonu",
+      "short": "Kapı",
+      "zone": "Liman girişi",
+      "criticality": "medium",
+      "description": "OCR kapıları, kamyon randevu ve giriş kontrolü.",
+      "services": [
+        "finger",
+        "whois",
+        "domain",
+        "netbios_ns",
+        "netbios_dgm",
+        "netbios_ssn"
+      ]
+    },
+    {
+      "id": "cctv",
+      "name": "CCTV ve Fiziksel Güvenlik",
+      "short": "CCTV",
+      "zone": "Konteyner sahası",
+      "criticality": "medium",
+      "description": "Saha kameraları ve kayıt sunucuları.",
+      "services": [
+        "X11",
+        "IRC",
+        "rje",
+        "link",
+        "Z39_50",
+        "remote_job"
+      ]
+    },
+    {
+      "id": "web",
+      "name": "Kurumsal Web Sitesi",
+      "short": "Web",
+      "zone": "DMZ",
+      "criticality": "low",
+      "description": "Halka açık web sitesi ve duyurular.",
+      "services": [
+        "http",
+        "http_443",
+        "http_8001",
+        "http_2784",
+        "gopher",
+        "aol",
+        "harvest",
+        "bgp"
+      ]
+    },
+    {
+      "id": "network",
+      "name": "Liman Ağ Altyapısı",
+      "short": "Ağ",
+      "zone": "Omurga · OT/IT",
+      "criticality": "high",
+      "description": "Anahtarlar, yönlendiriciler ve IP adresi taşımayan trafik (ARP, sahte kaynaklı sel).",
+      "services": []
+    }
+  ],
+  "edge_endpoints": [
+    {
+      "ip": "192.168.0.128",
+      "ports": [
+        "1883"
+      ],
+      "asset": "ot",
+      "role": "MQTT aracısı: vinç ve saha sensörlerinin telemetrisi"
+    },
+    {
+      "ip": "192.168.0.128",
+      "ports": [
+        "80",
+        "443"
+      ],
+      "asset": "pcs",
+      "role": "Web uygulaması: PCS acente/gümrük portalı"
+    },
+    {
+      "ip": "192.168.0.128",
+      "ports": "*",
+      "asset": "ot",
+      "role": "Uç sunucu: OT ağ geçidinin diğer servisleri"
+    },
+    {
+      "ip": "192.168.0.101",
+      "ports": "*",
+      "asset": "ot",
+      "role": "Saha cihazları: sensör ve PLC istemcileri (MQTT yayıncıları)"
+    },
+    {
+      "ip": "network",
+      "ports": "*",
+      "asset": "network",
+      "role": "IP'siz veya yalnızca dış adresli trafik"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>AEGIS — G1–G5 özeti (27 Kasım 2026)</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1b232b; font-size: 10.2pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 20pt; margin: 0 0 2pt; }
+  .sub { color: #5f6b76; margin: 0 0 10pt; }
+  h2 { font-size: 12.5pt; margin: 13pt 0 5pt; padding: 4pt 8pt; background: #eef3f0; border-left: 4px solid #0f8a4f; break-after: avoid; }
+  p { margin: 0 0 5pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin-bottom: 2.5pt; }
+  table { width: 100%; border-collapse: collapse; margin: 3pt 0 8pt; font-size: 9.4pt; break-inside: avoid; }
+  th, td { border-bottom: 1px solid #d9dee3; padding: 3.5pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; font-weight: 600; }
+  .tip { background: #fff8e6; border-left: 4px solid #d9a400; padding: 6pt 9pt; margin: 5pt 0 8pt; break-inside: avoid; }
+  .you { background: #eaf2fb; border-left: 4px solid #2a78d6; padding: 6pt 9pt; margin: 5pt 0 8pt; break-inside: avoid; }
+  .good { color: #0f8a4f; font-weight: 600; }
+  .bad { color: #c8283a; font-weight: 600; }
+  code { font-family: Consolas, monospace; font-size: 8.8pt; background: #f3f5f7; padding: 0 3pt; border-radius: 2px; }
+  pre { font-family: Consolas, monospace; font-size: 8.6pt; background: #f3f5f7; padding: 7pt; border-radius: 3px; line-height: 1.3; break-inside: avoid; margin: 3pt 0 8pt; }
+  .foot { color: #5f6b76; font-size: 8.6pt; margin-top: 10pt; border-top: 1px solid #d9dee3; padding-top: 5pt; }
+</style>
+</head>
+<body>
+
+<h1>AEGIS — G1–G5 özeti</h1>
+<p class="sub">27 Kasım 2026 · Yusuf Demirci (230609037) · Mehmet Ali Salman (230609021) · Yapay zekâ destekli siber güvenlik ihlal tespiti ve olay müdahalesi: liman güvenlik operasyon merkezi (SOC)</p>
+
+<h2>Tek cümleyle</h2>
+<p>AEGIS artık <b>Edge-IIoTset</b> verisiyle çalışıyor: ağ paketlerini 14 saldırı türüne ayırıyor, saldırı paketlerini <b>"aynı saldırgandan aynı liman varlığına"</b> gelen <b>olaylara</b> topluyor, her olay için yerel <b>Llama 3</b>'e Türkçe bir müdahale raporu ve <b>aksiyon önerisi</b> yazdırıyor ve bunları canlı bir panelde gösteriyor. Hocanın önerdiği mimarinin (orkestratör → 5 uzman ajan → yerel LLM → aksiyon → fine-tuning) altyapısı hazır.</p>
+
+<pre>Simülatör + XGBoost ──paket──▶ Backend ──▶ OLAY MOTORU ──▶ olay (varlık + önem)
+ (14 tür, 5 aile)                │                            │ olay açılınca
+                                 │                            ▼
+                                 │            Bilgi tabanı (RAG) ──▶ Llama 3: rapor + aksiyon önerisi
+                                 └──canlı──▶ SOC paneli (olaylar, rapor, "uygulanmadı" aksiyonlar)</pre>
+
+<h2>Ne yaptık? (G1–G5)</h2>
+<table>
+  <tr><th style="width:16%">Aşama</th><th>Yapılan</th><th style="width:31%">Ana sonuç</th></tr>
+  <tr><td><b>G1</b> Model</td><td>Edge-IIoTset'e geçiş. Sızıntılı alanları (oturum kimlikleri) çıkardık. Paketi geçmişiyle birlikte değerlendiren "durum takipli" özellikler ekledik. aynı test ortamının eğitimde kullanılmayan 2 milyon satırında doğruladık.</td><td>Sızıntısız model, sızıntılı modeli geçti (Macro F1 0,868 / 0,825)</td></tr>
+  <tr><td><b>G2</b> Simülatör</td><td>Saldırıların normal trafiğin içine yerleştirildiği gerçekçi senaryolar. Modelin bu trafikte bozulduğunu bulduk ve modeli <b>karışık dizilerle</b> yeniden eğittik.</td><td>Karışık trafikte yanlış alarm <span class="good">%36 → %10</span></td></tr>
+  <tr><td><b>G3</b> Backend</td><td>Paket başına alarm yerine <b>olay motoru</b>. Varlık eşlemesi, önem kuralı, 5 aile + 14 tür bilgi tabanı, olay başına Llama raporu, yeni API.</td><td>Ayrı test senaryosunda saatte 3,75 yanlış olay; 39 atağın 37'si</td></tr>
+  <tr><td><b>G4</b> Panel</td><td>Panel olaylarla çalışacak şekilde yenilendi. Örnek veri modu artık kayıtlı <b>gerçek</b> bir oturumu oynatıyor.</td><td>Canlı ve örnek veri modunda tarayıcıda doğrulandı</td></tr>
+  <tr><td><b>G5</b> Test, belge</td><td>Tek komutla testler, yeni README, proje belgesi, 7 bölümlük kod rehberi, bu özet.</td><td>7/7 test dosyası geçiyor</td></tr>
+</table>
+
+<h2>Ana sonuçlar</h2>
+<table>
+  <tr><th>Ölçüm</th><th>Sonuç</th></tr>
+  <tr><td>Model, ayrı kayıtlar testi (15 sınıf)</td><td>Macro F1 0,829 · yanlış alarm %8,9 · aile doğruluğu %87</td></tr>
+  <tr><td>Model, karışık trafik testi</td><td>Macro F1 0,786 · yanlış alarm %10,1</td></tr>
+  <tr><td>Ayrık veride doğrulama (2,06 milyon satır, aynı test ortamı)</td><td>Yanlış alarm <b>%3,2</b> · saldırı tespiti <b>%96,2</b> · aile doğruluğu %93,9</td></tr>
+  <tr><td>Olay motoru, kuralın seçilmediği ayrı test senaryosu (32 dk)</td><td>Saatte <b>3,75</b> yanlış olay (2 olay) · 39 atağın <b>37</b>'si · olayların aile doğruluğu <b>%94</b> · ~1,7 sn gecikme</td></tr>
+  <tr><td>Llama 3 raporları (yerel, RTX 4060)</td><td>Kayıtlı oturumda 16/16 rapor istenen biçimde · rapor başına 4–11 sn</td></tr>
+</table>
+
+<h2>Sonuçlara neden güvenebiliriz?</h2>
+<ul>
+  <li><b>Sızıntı yok:</b> IP, port, zaman ve oturuma özgü alanlar modele verilmedi. Model saldırganın adresini ezberleyemez.</li>
+  <li><b>Seçimler önceden yazılmış kurallarla yapıldı:</b> Eşik, ana model ve olay kuralının parametreleri doğrulama veya ayar verisinde seçildi. Olay gruplama tasarımı ise senaryo sonuçları görülerek değiştirildi.</li>
+  <li><b>Ayrık veri:</b> Model, aynı test ortamının eğitimde kullanılmayan 2 milyon satırında doğrulandı (farklı bir ağ değil; gerçek dış doğrulama yapılmadı). Olay kuralı bir senaryoda seçildi, sonucu ayrı bir senaryoda ölçüldü. <b>Sınırı:</b> bu senaryo ilk ölçümden sonra incelendi, üreticideki hata düzeltilip yeniden üretildi ve tekrar ölçüldü (33/39 → 37/39); tasarım sırasında görülen senaryoyla %8 satır paylaşıyor.</li>
+  <li><b>Tutmayan hedefi de yazdık:</b> Karışık eğitimde saldırı tespitinin en fazla ~5 puan düşmesini hedeflemiştik; <span class="bad">7,3 puan düştü</span> (özellikle parola saldırısı ve HTTP seli).</li>
+  <li><b>Bulunan hatalar düzeltilip ölçüm yenilendi:</b> Olay motoru saldırganı da hedef sanıyordu. Senaryo üreticisinde son 7 atak arka arkaya geliyordu. Veri setindeki kayık satırlar backend'de reddediliyordu. Hepsi raporlarda.</li>
+</ul>
+
+<h2>Güvenlik: LLM'e ne kadar güveniyoruz?</h2>
+<ul>
+  <li><b>Veri dışarı çıkmıyor:</b> Model, bilgi tabanı ve Llama 3 tamamen yerel.</li>
+  <li><b>Prompt'a ham paket içeriği girmiyor:</b> Saldırı paketlerindeki SQL veya betik metinleri modele talimat veremez. Yalnızca doğrulanmış ve izinli değerler kullanılıyor.</li>
+  <li><b>Aksiyonlar sınırlı:</b> Llama yalnızca bilgi tabanının o olay için izin verdiği 8 aksiyon kodundan seçebiliyor (ör. kaynak IP'yi engelle, hız sınırı, varlığı izole et). Listede olmayan öneri reddediliyor.</li>
+  <li><b>Hiçbir aksiyon uygulanmıyor:</b> Panelde "uygulanmadı" etiketiyle gösteriliyor; karar analistte.</li>
+</ul>
+
+<h2>Hocanın mimarisine nasıl bağlanıyor? (sıradaki aşamalar)</h2>
+<table>
+  <tr><th style="width:20%">Aşama</th><th>İçerik</th><th style="width:30%">Hazır olan altyapı</th></tr>
+  <tr><td><b>A</b> Ajanlar</td><td>Orkestratör olayı ailesine göre 5 uzman ajandan birine yönlendirir.</td><td>Her olayın tek bir ailesi var; bilgi tabanı aileye göre ayrık.</td></tr>
+  <tr><td><b>B</b> Aksiyon ekranı</td><td>Analist aksiyonu onaylar veya reddeder; onaylanan aksiyon simüle güvenlik duvarına uygulanır.</td><td>Aksiyon kodları ve izin listesi hazır.</td></tr>
+  <tr><td><b>C</b> Fine-tuning verisi</td><td>Kendi olaylarımız, Llama raporları ve analist düzeltmeleri.</td><td>Olay kayıtları ve kaydedici hazır.</td></tr>
+  <tr><td><b>D</b> Fine-tuning</td><td>Yerel Llama'nın bu veriyle ince ayarı.</td><td>Gözlenen rapor kusurları listelendi.</td></tr>
+  <tr><td><b>E</b> Değerlendirme</td><td>Fine-tuning öncesi/sonrası rapor ve aksiyon kalitesi, tez.</td><td>Ölçüm araçları ve kapalı test senaryosu.</td></tr>
+</table>
+
+<div class="tip"><b>Fine-tuning için ilk hedefler (G3.6'da gözlendi):</b> Llama bazen fazla kesin konuşuyor (yalnızca tespit varken "sistemin kontrolü ele geçirildi" diyor), bazen uygun olmayan bir aksiyon seçiyor (fidye yazılımına "hesap kilitle") ve adımları olaya özgü değil, genel yazıyor.</div>
+
+<h2>Sınırlılıklar</h2>
+<ul>
+  <li>Trafik simüle; liman ve varlıkları kurgusal. Test ortamında tek saldırgan makine var; olay gruplama bundan yararlanıyor.</li>
+  <li>En zayıf türler: parola saldırısı, parmak izi çıkarma, HTTP seli. Veri setinin iki türünde (DDoS_UDP, MITM) sütun kayması var.</li>
+  <li>Olaylar bellekte tutuluyor; kimlik doğrulama yok (yalnızca yerel kullanım için). Rapor olay açılırken bir kez yazılıyor.</li>
+  <li>Bilgi tabanı genel kabul görmüş uygulamalara dayanan bir özet; uzman incelemesinden geçmedi.</li>
+</ul>
+
+<div class="you"><b>Nerede ne var?</b> Çalıştırma: <code>README.md</code> · Sistemi anlamak ve jüri soruları: <code>docs/KOD_REHBERI.md</code> (7 bölüm, 31 "kendini test et" sorusu) · Ayrıntılı sonuçlar: <code>docs/G1_EDGE_MODEL_RAPORU.md</code>, <code>docs/G3_BACKEND_RAPORU.md</code>, <code>docs/G4_PANEL_RAPORU.md</code> · Backend'siz gösterim: <code>npm.cmd run dev:mock</code> (kayıtlı gerçek oturum).</div>
+
+<p class="foot">Ana sonuçlar tablosundaki model ve olay sayıları <code>ml/models/edge/*.json</code> dosyalarından, Llama sonuçları kayıtlı oturumdan alınmıştır. Düzeltilmiş sürüm: 2 Aralık 2026. Sistem tamamen yerelde çalışır; hiçbir veri dış servise gönderilmez.</p>
+
+</body>
+</html>

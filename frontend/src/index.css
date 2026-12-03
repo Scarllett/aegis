@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* AEGIS tasarım belirteçleri (docs/AEGIS_PROJECT.md — renk kuralı:
+   renkler yalnızca önem seviyesi ve sistem durumu içindir) */
+@theme {
+  --color-bg: #0a0d10;
+  --color-surface: #11161b;
+  --color-surface-2: #161d24;
+  --color-surface-3: #1c252e;
+  --color-line: #1f2a33;
+  --color-line-strong: #2b3944;
+  --color-ink: #d7e0e7;
+  --color-ink-2: #9aa9b6;
+  --color-muted: #7a8a99;
+
+  --color-ok: #22e07a;
+  --color-critical: #ff3b4e;
+  --color-high: #ff8a1f;
+  --color-medium: #f5c518;
+  --color-low: #8796a5;
+  --color-accent: #2bb3d9;
+
+  /* Kategorik palet (dataviz doğrulayıcısından geçti, yüzey #11161B) */
+  --color-cat-1: #3987e5;
+  --color-cat-2: #199e70;
+  --color-cat-3: #9085e9;
+  --color-cat-4: #d55181;
+
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ÖRNEK VERİ rozeti: sarı çizgili desen, gerçek veriyle karışmasın */
+.mock-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(245 197 24 / 0.18) 0 6px,
+    rgb(245 197 24 / 0.06) 6px 12px
+  );
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: 8px;
+  border: 2px solid var(--color-bg);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

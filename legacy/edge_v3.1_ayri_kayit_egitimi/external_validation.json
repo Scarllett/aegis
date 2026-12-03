@@ -1,0 +1,90 @@
+{
+  "rows_total": 2219201,
+  "rows_overlap": 157795,
+  "rows_scored": 2061406,
+  "scored_per_class": {
+    "Normal": 1591347,
+    "DDoS_UDP": 107070,
+    "DDoS_ICMP": 102346,
+    "DDoS_TCP": 39815,
+    "DDoS_HTTP": 39350,
+    "Port_Scanning": 12493,
+    "Fingerprinting": 0,
+    "Vulnerability_scanner": 40034,
+    "MITM": 0,
+    "SQL_injection": 40892,
+    "XSS": 5863,
+    "Uploading": 27365,
+    "Ransomware": 0,
+    "Backdoor": 14667,
+    "Password": 40164
+  },
+  "models": {
+    "stateful": {
+      "threshold": 0.4,
+      "val_macro_f1_retrained": 0.8868,
+      "val_macro_f1_recorded": 0.8868,
+      "false_alarm_rate": 0.0853,
+      "attack_detection": 0.9661,
+      "macro_f1_present_classes": 0.7184,
+      "accuracy": 0.9004,
+      "family_accuracy": 0.9015,
+      "family_macro_f1": 0.5943,
+      "recall_per_class": {
+        "Normal": 0.9147,
+        "DDoS_UDP": 0.8163,
+        "DDoS_ICMP": 0.9998,
+        "DDoS_TCP": 1.0,
+        "DDoS_HTTP": 0.7583,
+        "Port_Scanning": 0.9838,
+        "Vulnerability_scanner": 0.9354,
+        "SQL_injection": 0.7628,
+        "XSS": 0.883,
+        "Uploading": 0.8977,
+        "Backdoor": 0.9289,
+        "Password": 0.418
+      },
+      "false_alarms_predicted_as": {
+        "Backdoor": 57784,
+        "XSS": 29422,
+        "Port_Scanning": 22750,
+        "Vulnerability_scanner": 15795,
+        "DDoS_HTTP": 6128
+      }
+    },
+    "stateful_relabel": {
+      "threshold": 0.07,
+      "val_macro_f1_retrained": 0.8527,
+      "val_macro_f1_recorded": 0.8527,
+      "false_alarm_rate": 0.1812,
+      "attack_detection": 0.8603,
+      "macro_f1_present_classes": 0.7414,
+      "accuracy": 0.8214,
+      "family_accuracy": 0.8222,
+      "family_macro_f1": 0.5756,
+      "recall_per_class": {
+        "Normal": 0.8188,
+        "DDoS_UDP": 0.8163,
+        "DDoS_ICMP": 0.9998,
+        "DDoS_TCP": 1.0,
+        "DDoS_HTTP": 0.6964,
+        "Port_Scanning": 0.5382,
+        "Vulnerability_scanner": 0.9358,
+        "SQL_injection": 0.7364,
+        "XSS": 0.877,
+        "Uploading": 0.8864,
+        "Backdoor": 0.8032,
+        "Password": 0.4441
+      },
+      "false_alarms_predicted_as": {
+        "XSS": 254000,
+        "Vulnerability_scanner": 14434,
+        "Backdoor": 9130,
+        "Port_Scanning": 7007,
+        "Fingerprinting": 1876
+      }
+    }
+  },
+  "chosen": "stateful",
+  "reason": "yanlış alarm <= %10 olanlar arasında Macro F1'i en yüksek"
+}

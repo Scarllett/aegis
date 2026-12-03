@@ -1,0 +1,74 @@
+viccountry,title,type,area,inccountry,attackcountry,referenceNumber,identity,year,method,position.lat,position.lng
+USA,Port of Houston hit by DDoS attack,Port,Shore,USA,,20010901,Port of Houston,2001,DDoS,29.7589382,-95.37
+Venezuela,Port facility in Venezuela hit by a hacking attack,Port,Shore,Venezuela,Venezuela,20021201,Unidentified Venezuelan Crude Oil Loading Terminal,2002,Hacking ,10.6498095,-71.64
+"Belgium, The Netherlands",Port of Antwerp and Rotterdam hit by malware attack,Port,Shore,"Belgium, The Netherlands",Belgium,20110601,Port of Antwerp and Port of Rotterdam,2011,Malware,51.2229658,4.42
+USA,Port of Long Beach hit by DDoS attack,Port,Shore,USA,,20130002,Port of Long Beach,2013,DDoS,33.7939002,-118.13
+Israel,"Port of Haifa and Ashdod, Israel hit by hacking attack",Port,Shore,Israel,Iran,20140301,Port of Haifa and Ashdod,2014,Hacking,32.79398988085461,34.99
+USA,"Port of Oakland, CA hit by DoS attack",Port,Shore,USA,Russia,20160003,"Oakland, CA",2016,DDos,37.8044557,-122.27
+USA,U.S. ports and port authorities hit by Web SQL injection attack,Port,Shore,USA,,20160801,U.S. ports and 13 organizations’ port authorities and logistics operators worldwide using Navis Webacces.,2016,SQL injection,29.760865093203627,-95.35
+Canada,"Port of Vancouver hit by Malware, DoS attack",Port,Shore,Canada,,20170301,Port of Vancouver,2017,"Malware, DDoS",49.2608724,-123.11
+USA,"Port of Longview, USA hit by hacking attack",Port,Shore,USA,Kazakhstan,20180101,Port of Longview,2018,Hacking ,46.1377048,-122.93
+USA,"COSCO shipping port in Long Beach, CA hit by ransomware attack",Port,Shore,USA,,20180701,COSCO Shipping (Port),2018,Ransomware,33.7690164,-118.19
+Spain,Port of Barcelona hit by ransomware attack,Port,Shore,Spain,,20180901,Port of Barcelona,2018,Ransomware,41.3828939,2.18
+USA,Port of San Diego hit by a ransomware attack ,Port,Shore,USA,Iran,20180903,Port of San Diego,2018,Ransomware,32.7174202,-117.16
+Canada,Port of Vancouver hit by DDoS attack,Port,Shore,Canada,,20181002,Port of Vancouver,2018,DDoS,49.2608724,-123.11
+China,"Vessels going dark in Port of Quanzhou (Shiyucun), China",Port,Vessel,China,"Iran, China",20191001,Port of Quanzhou,2019,Going Dark,24.876000806089973,118.67
+France,"Ransomware attack on Port of Marseilles, France",Port,Shore,France,,20200301,Port of Marseilles,2020,Ransomware,43.29741350952326,5.37
+Iran,"Shahid Rajaee port near Bandar Abbas and the Strait of Hormuz, Iran, hit by hacking attack",Port,Shore,Iran,Israel,20200501,Shahid Rajaee port,2020,Hacking,27.1793466,56.28
+USA,"Port of Kennewick, USA hit by ransomware attack",Port,Shore,USA,,20201101,Port of Kennewick,2020,Ransomware,46.2087066,-119.12
+USA,Port of Houston hit by  an APT attack,Port,Shore,USA,China,20210801,Port of Houston,2021,Zero-day,29.7589382,-95.37
+Italy,Arcese hit by Conti,Transport and Logistics,Shore,Italy,Russia,20220020,Arcese,2022,Ransomware,41.9028,12.5
+India,Jawaharlal Nehru Port Container Terminal hit by hacking attack in India,Port ,Shore ,India,,20220202,Jawaharlal Nehru Port Container Terminal (JNPCT),2022,Hacking,19.0308262,73.02
+USA,Port of Seattle (WA) hit by ransomware attack,Port,Shore,USA,,20220203,Expeditors International of Washington Inc.,2022,Ransomware,47.6038321,-122.33
+Oman,SOHAR Port and Freezone hit by LockBit 2.0,Port Authority,Port state control,Oman,Russia,20220429,SOHAR Port and Freezone,2022,Ransomware,24.3546,56.73
+Iraq,Basra Multipurpose Terminal hit by Midas,Port Terminal Operator,Port state control,Iraq,Russia,20220430,Basra Multipurpose Terminal,2022,Ransomware,30.5086,47.78
+UK,London Port Authority website offline due to DDoS attack,Port Authority,Shore ,UK,"Iran, Iraq",20220501,The Port of London Authority (PLA),2022,DDoS,51.46313353288756,0.36
+Japan,Tokyo MOU Port State Control in the Asia-Pacific Region belatedly reports Cyberattack in 2022,Port Control Organization,Port state control,Japan,,20220701,Tokyo MoU,2022,Hacking,35.6665379004298,139.76
+United States,AMPORTS hit by BlackBasta,Port Management Services,Port state control,USA,Russia,20221111,AMPORTS,2022,Ransomware,39.0458,-76.64
+Guatemala ,APM Terminals hit by Hive,Port Operator,Port state control,Guatemala ,Russia,20221140,APM Terminals,2022,Ransomware,14.628434,-90.52
+Portugal,Cyberattack Threatens Release of Port of Lisbon Data,Port,Shore,Portugal,Russia,20221201,Port of Lisbon,2022,Ransomware,38.69985019640302,-9.17
+Malaysia,Stolthaeven Westport hit by LockBit 3.0 ransomware,Port Operator,Shore,Malaysia,Russia,20230005,Stolthaeven Westport,2023,Ransomware,4.2105,101.98
+USA,Chinese Military Hackers Infiltrate Critical U.S. Infrastructure,"Water utility, Port, Oil and gas pipeline",Shore,USA,China,20230103,"West Coast port, water utility in Hawaii, oil and gas pipeline",2023,Hacking,21.3069,-157.86
+Israel,Israeli Ports DDosed by Sudanese Anonymous Group,Port,Shore,Israel,Sudan,20230402,"Port of Haifa, Israel Ports Development & Assets Company",2023,DDoS,32.7977833810829,35.0
+Canada,"Canadian Ports of Quebec City, Halifax, Montreal DDosed by Pro-Russian Group",Port,Shore,Canada,Russia,20230403,"Ports of Quebec City, Halifax & Montreal",2023,DDoS,46.81157549231133,-71.16
+Spain,Ransomware Attack by LockBit 3.0 on Barcelona Cruise Port,Port,Shore,Spain,,20230406,Barcelona Cruise Port,2023,Ransomware,41.3551,2.17
+Germany,Port authority of Bremen DDosed by NoName Group,Port Authority,Shore,Germany,Russia,20230501,Port Authority of Bremen,2023,DDoS,53.094487949435894,8.77
+Lithuania,Wide-spread DDoS attack on Lithuanian logistics and transportation websites by NoName,"Transport company, Logistics","Shore, Offshore",Lithuania,Russia,20230503,Freught and Baltic Shipping,2023,DDoS,55.68412344034311,21.14
+Mexico,Ransomware attack by 8base,Port administration,Shore,Mexico,,20230505,The Integral Port Administration of Quintana Roo,2023,Ransomware,18.5018,-88.31
+Netherlands,"Pro-Russian Hackers Target Websites of Rotterdam, Amsterdam, Den Helder and Groningen Ports",Port,"Shore, Offshore",Netherlands,Russia,20230601,"Ports of Rotterdam, Amsterdam, Den Helder and Groningen",2023,DDoS,51.92385755613794,4.49
+Netherlands,"DDoS attack took down the North Sea Port website which operates the ports of Vlissingen, Terneuzen and Ghent.",Port,Shore,"Netherlands, Belgium",Russia,20230602,North Sea Port,2023,DDoS,51.33282396431757,3.84
+Canada,8base Ransomware Attack on Cyberfreight Systems Maritimes Inc.,Transportation and logistics management company,Shore,Canada,,20230605,Cyberfreight Systems Maritimes Inc.,2023,Ransomware,44.6488,-63.58
+USA,Clop Ransomware Attack on Hornbeck Offshore,Marine transportation services company,Shore,USA,,20230608,Hornbec Offshore,2023,Ransomware,29.9511,-90.07
+Japan,"Port of Nagoya, Japan hit by Ransomware Attack by Lockbit Group",Port,Shore,Japan,Russia,20230701,"Port of Nagoya, Japan",2023,Ransomware,35.09109480672358,136.88
+Indonesia,BianLian Ransomware Attack on PT Pelabuhan Indonesia (Persero),Port operation company,Shore,Indonesia,,20231002,Peloindo,2023,Ransomware,-2.9814,119.66
+Maldives,Ransomware attack by Snatch,State corporation and port authority,Shore,Maldives,,20231106,Maldives Ports Limited,2023,Ransomware,4.1755,73.51
+United States,Port of Seattle Ransomware Attack,Port Authority,Shore,United States,,20241001,Port of Seattle,2024,Ransomware,47.61396641859562,-122.35
+Israel,Israeli Ports Disrupted by DDoS Attack Attributed to Anonymous Sudan,Port,Shore,Israel,,20240102,"Israel Ports Development & Assets Company, Haifa Port Company",2024,DDoS,32.79797727175159,35.0
+Bulgaria,Cyberattack on Bulgarian Ports Infrastructure Company,Port operation company,Shore,Bulgaria,Russia,20240701,Bulgarian Ports Infrastructure Company,2024,Hacking,42.6773999600362,23.37
+"Pakistan, Egypt, Sri Lanka, Bangladesh, Myanmar, Nepal, Maldives",Indian APT Attributed Malware Targets Maritime Facilities in the Indian Ocean and Mediterranean Sea,Ports and maritime facilities,Shore,"Pakistan, Egypt, Sri Lanka, Bangladesh, Myanmar, Nepal, Maldives",India,20240703,Unknown,2024,Malware,-12.095780211957397,79.63
+Croatia,Ransomware Attack Against the Port of Rijeka,Port,Shore,Croatia,,20241203,Port of Rijeka,2024,Ransomware,45.32722042898851,14.44
+France,Lyon Terminal Ransomware Attack,Port,Shore,France,,20240402,Lyon Terminal,2024,Ransomware,45.71590322803352,4.83
+Australia,Brisbane Port Targeted by Hacktivists via DDoS Attack,Port,Shore,Australia,,20241102,Brisbane Port,2024,DDoS,-27.388150944624257,153.17
+Italy,ADSP Mar Tirreno Settentrionale Ransomware Attack,Port Authority,Shore,Italy,,20240304,ADSP Mar Tirreno Settentrionale,2024,Ransomware,43.55413219588855,10.31
+Portugal,Ransomware Attack Against Portline Portugal,Ports and Maritime Facilities,Shore,Portugal,,20240205,Portline - Maritime Transport International,2024,Ransomware,38.76019807400426,-9.1
+Italy,Hacking Attempt at Grendi Group,"Shipping, Ports Operator and Logistics Company",Shore,Italy,,20240603,Grendi Group,2024,Hacking,39.21214666895685,9.09
+United States,Island Transportation Corp. Affected by a BinLian Ransomware Campaign,Trasportation,Shore,United States,,20240605,Island Transportation Corporation,2024,Ransomware,40.75427304377561,-73.94
+Italy,DDoS Attacks Against Port of Trieste,Port,Shore,Italy,Russia,20250102,Port of Trieste,2025,DDoS,45.646192762154456,13.76
+U.S. Virgin Islands,Cyberattack Disrupts Virgin Islands Port Authority Operations,Ports & Transportation,Shore,U.S. Virgin Islands,Russia,20210101,Virgin Islands Port Authority,2021,Ransomware,18.34251983634683,-64.93
+Australia,Transport for NSW Targeted by Clop Ransomware ,Transportation Authority,Shore,Australia,Russia,20210206,Transport for NSW,2021,Ransomware,-33.86087344856741,151.21
+United States,US Steamship Authority Hit by Ransomware in June 2021,Maritime & Transportation,Shore,United States,Unknown,20210406,US Steamship Authority,2021,Ransomware,41.6364084519595,-70.93
+Italy,Helldown Disrupts Italian Marine Company,Shipping / Transport,Shore,Italy,Unknown,20240803,Albatros S.r.l.,2024,Ransomware,44.4184,12.2
+Maldives,Maldives Port Disrupted by Play Ransomware Group,Port Authority,Shore,Maldives,Russia,20241208,Maldives Ports Limited,2024,Ransomware,4.1755,73.51
+Djibouti,Ransomhub Ransomware Group Attacks Djibouti Port Authority,Port Authority,Shore,Djibouti,Russia,20240805,Djibouti Ports and Free Zones Authority,2024,Ransomware,11.5721,43.15
+Brazil,Ransomhub Hits Brazilian Port Authority,Port Authority,Shore,Brazil,Russia,20240503,Port Administration for São Francisco do Sul,2024,Ransomware,-26.2436,-48.64
+Greece,Akira Breaches Global Tanker Operator Heidmar,Transportation,Shore,Greece,Russia,20240707,"Heidmar, Inc.",2024,Ransomware,37.93714949723887,23.64
+Mexico,Administración Portuaria Integral de Baja California Sur Suffers Cyberattack,Port,Shore,Mexico,Unknown,20250502,Integral Port Administration of Baja California Sur (API-BCS),2025,Hacking,27.337544672328843,-112.26
+United Kingdom,S5 Agency World Has Been Victimized by Bert Ransomware,Transportation,Shore,United Kingdom,Unknown,20250603,S5 Agency World,2025,Ransomware,51.50125187334524,-0.02
+United States,Qilin ransomware targets Buffalo Marine Service,Bunkering and Transportation,Shore,United States,Russia,20250607,Buffalo Marine Services,2025,Ransomware,29.721428588725615,-95.28
+United States,Ransomware Attack Against National Boat Owners Association,Organization that supports recreational boaters,Shore,United States,Unknown,20250707, National Boat Owners Association (NBOA),2025,Ransomware,27.37272622119907,-82.55
+Belgium,Port of Ostend (Belgium) hit by a hacking incident on the Ensor port community system,Port,Shore,Belgium,,20250201,Port of Ostend,2025,Hacking,51.2296,2.93
+Canada,"Qilin ransomware attack on Montship, Canada’s largest shipping agency",Shipping agency (liner / port agency services),Shore,Canada,,20251016,Montship Inc.,2025,Ransomware,45.5019,-73.57
+Finland,Coordinated Cyberattack on Viking Line and Other European Ferry Operators,Maritime passenger transport company,Shore,Finland,,20231020,Viking Line (among multiple affected European ferry operators),2023,DDoS,60.1674,24.94
+Belgium,DDoS attack on Belgian port authority websites,Port authority,Shore,Belgium,Russia,20241007,"Port of Antwerp, Port of Zeebrugge",2024,DDoS,51.26,4.4
+Paraguay,Terport S.A. port terminal operator hit by Lynx ransomware attack,Port terminal operator,Shore,Paraguay,,20251221,TERPORT S.A.,2025,Ransomware,-25.5167,-57.57
+Yemen,Ransomware and Data-Wiping Cyberattack Hits Houthi-Run Red Sea Ports Authority,Port Authority,Shore,Yemen,,20250805,Red Sea Ports Authority,2025,Ransomware,14.781425,42.95
