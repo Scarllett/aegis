@@ -1,0 +1,26 @@
+{
+  "_note": "ÖN KAYIT: olay motorunun son, tek seferlik testi. Bu dosya ölçümden ÖNCE yazıldı ve commit edildi; ölçüm bu kuralla ve bu senaryoyla yalnızca bir kez yapılır (incident_eval.py --final).",
+  "written_at": "2026-12-04T01:53:35+03:00",
+  "scenario": "scenario_final.csv",
+  "scenario_sha256": "4d25573e30da72a34e7496e46b05b4dbadc85c55ac498606980607b2c9b353fb",
+  "scenario_seed": 20261204,
+  "shared_source_rows_with_previous_scenarios": 0,
+  "rule": {
+    "window": 30.0,
+    "min_packets": 20,
+    "evidence": "none",
+    "min_confidence": 0.6,
+    "warmup": 0.0,
+    "idle_close": 15.0
+  },
+  "model_version": "3.2.0-edge",
+  "metrics_reported": [
+    "false_per_hour",
+    "detected_bursts / independent_bursts",
+    "true_incidents_family_ok",
+    "median_delay_packets",
+    "mean_bursts_per_true_incident"
+  ],
+  "success_criterion": "saatte en fazla 6 yanlış olay (ayar senaryosunda kural seçilirken kullanılan hedefle aynı)",
+  "commitment": "Sonuç ne çıkarsa çıksın olduğu gibi raporlanır; kural, model ve senaryo bu ölçümden sonra bu test için değiştirilmez."
+}

@@ -31,8 +31,15 @@ ayrıca scenario_mixed.csv ile kaynak satırı paylaşır (incident_evaluation.j
      (daha az şart: kanıt "none" < "any" < "content", güven eşiği küçük olan).
   Hiçbir kural 1'i sağlamazsa: yanlış olay/saati en düşük olan seçilir ve bu açıkça raporlanır.
 
+SON TEST (2026-12-04): scenario_final.csv önceki üç senaryoyla HİÇ ortak satır içermez
+(scenario.py --exclude-from). Kural, ölçüt ve senaryonun SHA-256 özeti ölçümden ÖNCE
+incident_final_preregistration.json dosyasına yazıldı ve commit edildi. --final bu kaydı
+doğrular, ölçümü BİR KEZ yapar ve sonuç dosyası varsa yeniden çalışmayı reddeder.
+
 Çalıştırma:  python incident_eval.py              (ayar + değerlendirme)
-Çıktı      :  ml/models/edge/incident_rule.json, ml/models/edge/incident_evaluation.json
+             python incident_eval.py --final      (ön kayıtlı tek seferlik son test)
+Çıktı      :  ml/models/edge/incident_rule.json, ml/models/edge/incident_evaluation.json,
+             ml/models/edge/incident_final_check.json
 """
 
 import itertools
@@ -209,5 +216,41 @@ def main() -> None:
     print(f"Kaydedildi: {RULE_PATH.name}, {REPORT_PATH.name} ({time.time() - started:.0f} sn)")
 
 
+FINAL_PATH = EVAL_PATH.with_name("scenario_final.csv")
+PREREG_PATH = MODEL_DIR / "incident_final_preregistration.json"
+FINAL_REPORT_PATH = MODEL_DIR / "incident_final_check.json"
+
+
+def final_check() -> None:
+    """Ön kayıtlı, tek seferlik son test. Kural veya senaryo ön kayıttan farklıysa çalışmaz."""
+    import hashlib
+    import sys
+
+    if FINAL_REPORT_PATH.exists():
+        sys.exit(f"Son test zaten yapıldı: {FINAL_REPORT_PATH.name}. Tek seferlik olduğu için tekrar çalıştırılmaz.")
+    pre = json.loads(PREREG_PATH.read_text(encoding="utf-8"))
+    rule_now = json.loads(RULE_PATH.read_text(encoding="utf-8"))
+    digest = hashlib.sha256(FINAL_PATH.read_bytes()).hexdigest()
+    if rule_now["rule"] != pre["rule"] or digest != pre["scenario_sha256"]:
+        sys.exit("Kural veya senaryo ön kayıttan farklı; son test yapılmadı.")
+    df, preds = predictions(FINAL_PATH)
+    if preds[0]["model_version"] != pre["model_version"]:
+        sys.exit("Model sürümü ön kayıttan farklı; son test yapılmadı.")
+    result = run(df, preds, IncidentRule(**pre["rule"]))
+    met = result["false_per_hour"] <= MAX_FALSE_PER_HOUR
+    print(f"SON TEST ({FINAL_PATH.name}): olay {result['incidents']} | yanlış olay {result['false_incidents']} "
+          f"({result['false_per_hour']}/saat) | atak {result['detected_bursts']}/{result['independent_bursts']} | "
+          f"medyan gecikme {result['median_delay_packets']} | aile doğru {result['true_incidents_family_ok']} | "
+          f"olay başına atak {result['mean_bursts_per_true_incident']}")
+    print("   tür bazında:", result["per_type_detected"])
+    print(f"Ön kayıtlı ölçüt ({pre['success_criterion']}): {'SAĞLANDI' if met else 'SAĞLANMADI'}")
+    FINAL_REPORT_PATH.write_text(json.dumps({
+        "preregistration": PREREG_PATH.name, "scenario": FINAL_PATH.name, "scenario_sha256": digest,
+        "measured_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "criterion_met": met, "result": result,
+    }, indent=2, ensure_ascii=False, default=float), encoding="utf-8")
+    print(f"Kaydedildi: {FINAL_REPORT_PATH.name}")
+
+
 if __name__ == "__main__":
-    main()
+    import sys as _sys
+    final_check() if "--final" in _sys.argv else main()

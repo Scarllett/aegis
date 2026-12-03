@@ -13,6 +13,10 @@ olarak işaretlenir: senaryoda kullanılabilirler (demo), ama ölçümlerde hari
 Çıktı      :  ml/data/edge_iiotset/scenario_mixed.csv  (değerlendirme senaryosu, tohum 42)
 Ayar       :  python scenario.py --seed 7 --out ../data/edge_iiotset/scenario_tune.csv
               (olay kuralı yalnızca bu ikinci senaryoda ayarlanır; bkz. incident_eval.py)
+Son test   :  python scenario.py --seed 20261204 --out ../data/edge_iiotset/scenario_final.csv \\
+                --exclude-from ../data/edge_iiotset/scenario_mixed.csv ../data/edge_iiotset/scenario_tune.csv \\
+                ../data/edge_iiotset/scenario_holdout.csv
+              (önceki üç senaryoyla HİÇ ortak satırı olmayan senaryo; bkz. incident_eval.py --final)
 """
 
 import argparse
@@ -50,10 +54,32 @@ def block_ranges() -> dict:
     return ranges
 
 
+MIN_FREE_BURST = 30   # dışlama yüzünden kısaltılan atağın en az uzunluğu
+FREE_TRIES = 500
+
+
 def plan(ranges: dict, rng: np.random.Generator, bursts_per_type: int, burst_len: tuple,
-         normal_total: int, normal_seg: tuple) -> tuple[list, list]:
-    """Hangi satır aralıklarının kullanılacağını seçer (çakışmasız)."""
-    bursts = []
+         normal_total: int, normal_seg: tuple, blocked: np.ndarray | None = None) -> tuple[list, list, list]:
+    """
+    Hangi satır aralıklarının kullanılacağını seçer. blocked verilirse (DNN satırı başına True/False)
+    seçilen aralıklar bu satırlara hiç dokunmaz; önceki senaryolarla ortak satır kalmaz.
+    Dönüş: (ataklar, normal parçalar, yerleştirilemeyen ataklar).
+    """
+    free_prefix = None
+    if blocked is not None:
+        free_prefix = np.concatenate([[0], np.cumsum(blocked)])  # aralıktaki engelli satır sayısı O(1)
+
+    def is_free(s: int, e: int) -> bool:
+        return free_prefix is None or free_prefix[e] - free_prefix[s] == 0
+
+    def pick(lo: int, hi_start: int, length: int):
+        for _ in range(FREE_TRIES if free_prefix is not None else 1):
+            s = int(rng.integers(lo, max(hi_start, lo + 1)))
+            if is_free(s, s + length):
+                return s
+        return None
+
+    bursts, skipped = [], []
     for attack in ATTACKS:
         start, end = ranges[attack]
         size = end - start
@@ -62,18 +88,26 @@ def plan(ranges: dict, rng: np.random.Generator, bursts_per_type: int, burst_len
         lengths = np.minimum(lengths, max(size // n - 1, 10))
         slots = np.linspace(start, end, n + 1).astype(int)  # bloğu n dilime böl, her dilimden bir atak
         for i, length in enumerate(lengths):
-            lo, hi = slots[i], slots[i + 1] - length
-            s = int(rng.integers(lo, max(hi, lo + 1)))
-            bursts.append({"type": attack, "start": s, "end": s + int(length)})
+            length = int(length)
+            s = pick(slots[i], slots[i + 1] - length, length)
+            while s is None and length > MIN_FREE_BURST:  # boş yer yoksa kısalt
+                length = max(MIN_FREE_BURST, length // 2)
+                s = pick(slots[i], slots[i + 1] - length, length)
+            if s is None:
+                skipped.append({"type": attack, "slot": i})
+                continue
+            bursts.append({"type": attack, "start": s, "end": s + length})
     normals = []
     n_start, n_end = ranges["Normal"]
     taken = 0
     while taken < normal_total:
         length = int(rng.integers(normal_seg[0], normal_seg[1] + 1))
-        s = int(rng.integers(n_start, n_end - length))
+        s = pick(n_start, n_end - length, length)
+        if s is None:
+            raise ValueError("Önceki senaryolarla çakışmayan normal trafik bulunamadı.")
         normals.append({"start": s, "end": s + length})
         taken += length
-    return bursts, normals
+    return bursts, normals, skipped
 
 
 def read_ranges(ranges: list[dict]) -> dict:
@@ -100,13 +134,25 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out", type=Path, default=OUT_PATH,
                     help="çıktı dosyası (ör. olay kuralı ayarı için farklı tohumlu ikinci senaryo)")
+    ap.add_argument("--exclude-from", type=Path, nargs="*", default=[],
+                    help="bu senaryo dosyalarındaki DNN satırları (source_row) hiç kullanılmaz")
     args = ap.parse_args()
     rng = np.random.default_rng(args.seed)
     started = time.time()
 
     ranges = block_ranges()
-    bursts, normals = plan(ranges, rng, args.bursts_per_type, (args.burst_min, args.burst_max),
-                           args.normal_total, (400, 1500))
+    blocked = None
+    if args.exclude_from:
+        total_rows = max(e for _, e in ranges.values())
+        blocked = np.zeros(total_rows, dtype=bool)
+        for path in args.exclude_from:
+            blocked[pd.read_csv(path, usecols=["source_row"])["source_row"].astype(int).values] = True
+        print(f"Dışlanan DNN satırı: {int(blocked.sum()):,} ({len(args.exclude_from)} senaryodan)")
+    bursts, normals, skipped = plan(ranges, rng, args.bursts_per_type, (args.burst_min, args.burst_max),
+                                    args.normal_total, (400, 1500), blocked)
+    if skipped:
+        print(f"UYARI: önceki senaryolar yüzünden yer kalmadığı için yerleştirilemeyen atak: "
+              f"{pd.Series([s['type'] for s in skipped]).value_counts().to_dict()}")
     print(f"{len(bursts)} saldırı atağı, {len(normals)} normal parça seçildi; satırlar okunuyor...")
     burst_rows = read_ranges(bursts)
     normal_rows = read_ranges(normals)
